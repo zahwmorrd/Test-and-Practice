@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>اختبر نفسك — بنك أسئلة الاضطرابات السلوكية والانفعالية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Soft Sage Mist Palette (النعناع الضبابي) */
+      --bg: #DCE5E0;
+      --surface: #EBF1EE;
+      --surface-elevated: #F3F7F5;
+      --surface-muted: #D7E2DC;
+      --surface-hover: #CEDCD4;
+      --border: #BACCC2;
+      --border-strong: #9EB5A9;
+
+      --primary: #265C4E;
+      --primary-hover: #1E4B3F;
+      --primary-soft: #C9DDD4;
+      --primary-text: #F2F7F4;
+
+      --text: #162B25;
+      --text-strong: #0F231D;
+      --text-muted: #425B53;
+
+      --success: #24684B;
+      --success-bg: #CEE2D7;
+      --success-border: #8CB9A1;
+
+      --danger: #A64242;
+      --danger-bg: #F2DFDF;
+      --danger-border: #D8B1B1;
+
+      --warning: #8F6014;
+      --warning-bg: #EFE4CA;
+      --warning-border: #D8C28E;
+
+      --info: #28576D;
+      --info-bg: #D4E1E6;
+      --info-border: #AEC5CE;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(20, 51, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 51, 42, 0.09);
+
+      --font-body: 'Tajawal', 'Segoe UI', 'SF Arabic', 'Tahoma', system-ui, -apple-system, sans-serif;
+      --font-head: 'Readex Pro', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100%;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: var(--font-head);
+      color: var(--text-strong);
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== Top Header & Navigation ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(235, 241, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      text-align: right;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-family: var(--font-head);
+      font-size: 17px;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text-strong);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-btn.active .nav-badge {
+      background: rgba(242, 247, 244, 0.22);
+      color: var(--primary-text);
+      border-color: rgba(242, 247, 244, 0.35);
+    }
+
+    /* Mobile Bottom Nav */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 50;
+      background: var(--surface-elevated);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -2px 10px rgba(20, 51, 42, 0.06);
+    }
+
+    .nav-mobile .nav-btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-mobile .nav-badge {
+      position: absolute;
+      top: 2px;
+      left: 12px;
+      min-width: 17px;
+      height: 17px;
+      font-size: 10px;
+      padding: 0 4px;
+    }
+
+    /* ===== Main Container ===== */
+    .main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .narrow {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ===== Storage Warning Banner ===== */
+    .notice-bar {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-right: 4px solid var(--warning);
+      color: #5C3D0A;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Cards & Hero ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #265C4E 0%, #326E5E 100%);
+      color: var(--primary-text);
+      border-radius: var(--radius-lg);
+      padding: 24px 24px;
+      margin-bottom: 18px;
+      border: 1px solid #1E4B3F;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(242, 247, 244, 0.16);
+      color: #E5F2EC;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      color: #F4F9F6;
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #DCEBE4;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-hero-light {
+      background: #F2F7F4;
+      color: var(--primary);
+      border-color: #F2F7F4;
+    }
+
+    .btn-hero-light:hover:not(:disabled) {
+      background: #E2EFE8;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(242, 247, 244, 0.14);
+      color: #F2F7F4;
+      border-color: rgba(242, 247, 244, 0.35);
+    }
+
+    .btn-hero-ghost:hover:not(:disabled) {
+      background: rgba(242, 247, 244, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text-strong);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #F2F7F4;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #1D553D;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #8D3535;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #EAD0D0;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 13.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ===== Grids & Stat Tiles ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.2;
+    }
+
+    .stat-value.success { color: var(--success); }
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.warning { color: var(--warning); }
+    .stat-value.primary { color: var(--primary); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .action-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-elevated);
+    }
+
+    .action-card h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ===== Badges & Pills ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--border-strong); }
+    .badge-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+    .badge-muted { background: var(--surface-muted); color: var(--text-muted); border-color: var(--border); }
+
+    /* ===== Form Controls & Config ===== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+    }
+
+    .config-group {
+      margin-bottom: 18px;
+    }
+
+    .config-label {
+      display: block;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+    }
+
+    .config-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 15px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-elevated);
+    }
+
+    .pill-btn.selected {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-strong);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea-field {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #A9BCB1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      right: 3px;
+      bottom: 3px;
+      background: #F4F8F6;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(-22px);
+    }
+
+    /* ===== Session (Exam & Practice) Layout ===== */
+    .session-bar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .session-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .timer-box.warn {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .timer-box.urgent {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .session-layout {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .q-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .q-prompt {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.75;
+      margin: 0 0 18px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: right;
+      padding: 13px 15px;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #E4EDE8;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text-strong);
+      font-weight: 700;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #133B2A;
+      font-weight: 700;
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #6B2323;
+      font-weight: 700;
+    }
+
+    .opt-key {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .opt-key {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--success);
+      color: #FFF;
+      border-color: var(--success);
+    }
+
+    .option-btn.incorrect .opt-key {
+      background: var(--danger);
+      color: #FFF;
+      border-color: var(--danger);
+    }
+
+    .tf-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tf-options .option-btn {
+      justify-content: center;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      min-height: 58px;
+    }
+
+    /* Explanation & Essay Model Answer */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      border-right-width: 5px;
+      background: var(--surface-elevated);
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      border-right-color: var(--success);
+    }
+
+    .feedback-box.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      border-right-color: var(--danger);
+    }
+
+    .feedback-box.neutral {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      border-right-color: var(--info);
+    }
+
+    .feedback-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .model-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .model-cards-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .model-inner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .model-inner-card h4 {
+      font-size: 14px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .model-inner-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .self-grade-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer Controls in Session */
+    .q-controls {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Navigator */
+    .nav-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .nav-panel h3 {
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-dots-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .q-dot {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-dot.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .q-dot.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .q-dot.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 0 0 2px rgba(38, 92, 78, 0.25);
+    }
+
+    .q-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D98A1A;
+    }
+
+    .nav-legend {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      display: inline-block;
+    }
+
+    /* ===== Results & Review ===== */
+    .result-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--surface-muted) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-ring-inner {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-pct {
+      font-family: var(--font-head);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.1;
+    }
+
+    .score-ring-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px 0 4px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .review-card.correct { border-right-color: var(--success); }
+    .review-card.incorrect { border-right-color: var(--danger); }
+    .review-card.unanswered { border-right-color: var(--warning); }
+    .review-card.pending { border-right-color: var(--info); }
+
+    .review-ans-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .ans-pill-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 14.5px;
+    }
+
+    .ans-pill-box strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    /* ===== Lists (Attempts & Mistakes) ===== */
+    .list-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .list-item-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+    }
+
+    /* ===== Modal & Mobile Drawer ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 35, 29, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--text-strong);
+      color: #F4F9F6;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* ===== Print / PDF Styles ===== */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #162B25 !important;
+        font-size: 12.5px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .topbar, .nav-mobile, #app-root, .modal-backdrop, .toast {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+      }
+
+      .print-header {
+        background: #265C4E !important;
+        color: #F2F7F4 !important;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-header h1 {
+        color: #F2F7F4 !important;
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+
+      .print-stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-stat {
+        border: 1px solid #BACCC2;
+        background: #EEF3F0 !important;
+        border-radius: 8px;
+        padding: 8px;
+        text-align: center;
+      }
+
+      .print-item {
+        border: 1px solid #BACCC2;
+        border-right: 4px solid #265C4E;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 9px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-item.correct { border-right-color: #24684B; }
+      .print-item.incorrect { border-right-color: #A64242; }
+      .print-item.unanswered { border-right-color: #8F6014; }
+    }
+
+    /* ===== Responsive (Mobile-First Polish) ===== */
+    @media (max-width: 860px) {
+      .session-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-panel {
+        position: static;
+      }
+
+      .nav-panel.mobile-collapsed .q-dots-grid,
+      .nav-panel.mobile-collapsed .nav-legend {
+        display: none;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .model-cards-grid,
+      .review-ans-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .nav-mobile {
+        display: grid;
+      }
+
+      body.in-session .nav-mobile {
+        display: none;
+      }
+
+      .main {
+        padding: 14px 12px 88px;
+      }
+
+      body.in-session .main {
+        padding-bottom: 28px;
+      }
+
+      .hero {
+        padding: 18px 16px;
+      }
+
+      .hero h1 {
+        font-size: 20px;
+      }
+
+      .quick-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .q-stage {
+        padding: 16px 14px;
+      }
+
+      .q-prompt {
+        font-size: 17px;
+      }
+
+      .option-btn {
+        font-size: 15px;
+        padding: 11px 12px;
+      }
+
+      .q-dots-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-nav="home" type="button">
+        <span class="brand-icon" aria-hidden="true">س</span>
+        <span>
+          <span class="brand-title">اختبر نفسك</span>
+          <span class="brand-sub">بنك أسئلة الاضطرابات السلوكية • 80 سؤالاً</span>
+        </span>
+      </button>
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" data-nav="home" type="button">اختبر نفسك</button>
+        <button class="nav-btn" data-nav="practice-setup" type="button">اتدرّب على الأسئلة</button>
+        <button class="nav-btn" data-nav="mistakes" type="button">
+          <span>راجع أخطاءك</span>
+          <span class="nav-badge hidden" id="nav-mistakes-badge-desktop">0</span>
+        </button>
+        <button class="nav-btn" data-nav="progress" type="button">تابع مستواك</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="app-root"></main>
+
+  <nav class="nav-mobile" aria-label="التنقل السفلي">
+    <button class="nav-btn active" data-nav="home" type="button">
+      <span>اختبر نفسك</span>
+    </button>
+    <button class="nav-btn" data-nav="practice-setup" type="button">
+      <span>اتدرّب</span>
+    </button>
+    <button class="nav-btn" data-nav="mistakes" type="button">
+      <span>أخطاءك</span>
+      <span class="nav-badge hidden" id="nav-mistakes-badge-mobile">0</span>
+    </button>
+    <button class="nav-btn" data-nav="progress" type="button">
+      <span>مستواك</span>
+    </button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <section id="print-area" aria-hidden="true"></section>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. IMMUTABLE QUESTION BANK (80 VERBATIM QUESTIONS FROM SOURCE FILES)
+    // =========================================================================
+    const QUESTIONS = Object.freeze([{"id":"m1-q01","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":1,"type":"mcq","promptHtml":"كم عدد الفحوصات الطبية المعتمدة في مستوى التشخيص الدقيق الشامل للوصول لتشخيص طبي دقيق؟","options":[{"id":"a","originalLabel":"أ","html":"5 فحوصات"},{"id":"b","originalLabel":"ب","html":"6 فحوصات"},{"id":"c","originalLabel":"ج","html":"8 فحوصات"},{"id":"d","originalLabel":"د","html":"10 فحوصات"}],"correctOptionId":"c","explanationHtml":"يعتمد التشخيص الطبي الدقيق على 8 فحوصات (الفحص السريري، <span class=\"ltr\">EEG</span>، <span class=\"ltr\">CT Scan</span>، <span class=\"ltr\">X-Ray</span>، تصوير الشرايين المخية، فحوصات الدم والبول، تقييم الوليد/ما قبل الولادة، والدراسة التاريخية الشاملة).","globalNumber":1},{"id":"m1-q02","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":2,"type":"mcq","promptHtml":"من شروط تطبيق اختبار الذكاء الفردي في التشخيص النفسي التربوي أن يكون مناسباً لعمر الطفل الزمني، وأن يطبقه شخص مدرب، بالإضافة إلى:","options":[{"id":"a","originalLabel":"أ","html":"أن يكون مقنناً على بيئة الطفل أو مجتمعه"},{"id":"b","originalLabel":"ب","html":"أن يُطبق في حضور الوالدين والأقران معاً"},{"id":"c","originalLabel":"ج","html":"أن يقتصر على قياس القراءة والكتابة والحساب"},{"id":"d","originalLabel":"د","html":"أن يُستخدم بعد انتهاء العلاج الدوائي فقط"}],"correctOptionId":"a","explanationHtml":"شروط اختبار الذكاء الفردي الثلاثة هي: أن يناسب عمر الطفل الزمني، وأن يكون مقنناً على بيئته أو مجتمعه، وأن يطبقه شخص مدرب على التطبيق والتصحيح والتفسير.","globalNumber":2},{"id":"m1-q03","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":3,"type":"mcq","promptHtml":"أيٌّ من وسائل الكشف التالية يُعد <strong>الأفضل</strong> في اكتشاف الاضطرابات الموجهة نحو الداخل مثل القلق والاكتئاب؟","options":[{"id":"a","originalLabel":"أ","html":"تقديرات المعلمين"},{"id":"b","originalLabel":"ب","html":"التقارير الذاتية"},{"id":"c","originalLabel":"ج","html":"تقديرات الوالدين"},{"id":"d","originalLabel":"د","html":"تقديرات الأقران"}],"correctOptionId":"b","explanationHtml":"تكون التقارير الذاتية أفضل في الاضطرابات الموجهة نحو الداخل (القلق والاكتئاب) لأنها تتطلب وصف الذات عبر المشاعر الداخلية التي لا تظهر دائماً للملاحظ الخارجي.","globalNumber":3},{"id":"m1-q04","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":4,"type":"mcq","promptHtml":"يميل المعلم في إحالاته السلوكية إلى تجاهل وإغفال بعض الحالات داخل الفصل، ما هي هذه الحالات؟","options":[{"id":"a","originalLabel":"أ","html":"العدوان والتخريب"},{"id":"b","originalLabel":"ب","html":"النشاط الزائد والفوضى"},{"id":"c","originalLabel":"ج","html":"الانطواء والانسحاب الاجتماعي والخجل"},{"id":"d","originalLabel":"د","html":"اضطرابات التصرف والسلوك الاندفاعي"}],"correctOptionId":"c","explanationHtml":"يميل المعلم لعدم إحالة حالات الانطواء والانسحاب والخجل لأنها لا تسبب له إزعاجاً ولا تؤثر سلباً على سير العملية التعليمية داخل الفصل، على عكس السلوكيات الموجهة للخارج.","globalNumber":4},{"id":"m1-q05","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":5,"type":"mcq","promptHtml":"طوّر نظام التقييم السلوكي للأطفال (<span class=\"ltr\">BASC</span>) العالمان:","options":[{"id":"a","originalLabel":"أ","html":"ل. بيلاك وس. بيلاك <span class=\"ltr\">(L. Bellak &amp; S. Bellak)</span>"},{"id":"b","originalLabel":"ب","html":"كريستينا مورجان وهنري موراي (1935)"},{"id":"c","originalLabel":"ج","html":"رينولدز وكامبهاوس <span class=\"ltr\">(Reynolds &amp; Kamphaus, 1992, 2004)</span>"},{"id":"d","originalLabel":"د","html":"لورنس فرانك وبيركس (1939)"}],"correctOptionId":"c","explanationHtml":"هما مؤلفا مقياس نظام التقييم السلوكي للأطفال (<span class=\"ltr\">BASC</span>).","globalNumber":5},{"id":"m1-q06","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":6,"type":"mcq","promptHtml":"يتكون نظام التقييم السلوكي للأطفال (<span class=\"ltr\">BASC</span>) في صورته الأصلية من:","options":[{"id":"a","originalLabel":"أ","html":"110 فقرة موزعة على 19 مقياساً فرعياً"},{"id":"b","originalLabel":"ب","html":"147 فقرة موزعة على 12 بُعداً فرعياً"},{"id":"c","originalLabel":"ج","html":"120 فقرة موزعة على 10 أبعاد فرعية"},{"id":"d","originalLabel":"د","html":"30 فقرة موزعة على 6 أهداف إكلينيكية"}],"correctOptionId":"b","explanationHtml":"يتكون المقياس في صورته الأصلية من 147 فقرة على مقياس تقدير خماسي، وتتوزع على 12 بُعداً فرعياً.","globalNumber":6},{"id":"m1-q07","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":7,"type":"mcq","promptHtml":"في نظام التقييم السلوكي للأطفال (<span class=\"ltr\">BASC</span>)، أيٌّ من الأبعاد الفرعية التالية يضم <strong>6 فقرات</strong> فقط؟","options":[{"id":"a","originalLabel":"أ","html":"القلق"},{"id":"b","originalLabel":"ب","html":"الاتجاهات نحو المدرسة"},{"id":"c","originalLabel":"ج","html":"تقدير الذات"},{"id":"d","originalLabel":"د","html":"الاكتئاب"}],"correctOptionId":"c","explanationHtml":"يضم بُعد تقدير الذات 6 فقرات (بينما القلق 17 فقرة، الاتجاهات نحو المدرسة 9 فقرات، والاكتئاب 16 فقرة).","globalNumber":7},{"id":"m1-q08","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":8,"type":"mcq","promptHtml":"يُطبق مقياس بيركس لتقدير السلوك (<span class=\"ltr\">Burks Behavior Rating Scale</span>) المكون من 110 فقرة على:","options":[{"id":"a","originalLabel":"أ","html":"أطفال ما قبل المدرسة من سن 3 إلى 5 سنوات"},{"id":"b","originalLabel":"ب","html":"طلاب المرحلتين الابتدائية والإعدادية المحالين للمرشدين النفسيين أو العيادات النفسية"},{"id":"c","originalLabel":"ج","html":"المراهقين والراشدين فقط"},{"id":"d","originalLabel":"د","html":"الأطفال الوليدين قبل مغادرة المستشفى"}],"correctOptionId":"b","explanationHtml":"صمم بيركس المقياس من 110 فقرة موزعة على 19 مقياساً فرعياً لهذه الفئة تحديداً.","globalNumber":8},{"id":"m1-q09","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":9,"type":"mcq","promptHtml":"ظهر مصطلح «الإسقاط» لأول مرة عند فرويد (<span class=\"ltr\">Freud</span>) في مقالة عن عصاب القلق سنة:","options":[{"id":"a","originalLabel":"أ","html":"1894"},{"id":"b","originalLabel":"ب","html":"1935"},{"id":"c","originalLabel":"ج","html":"1939"},{"id":"d","originalLabel":"د","html":"1979"}],"correctOptionId":"a","explanationHtml":"ظهر مصطلح الإسقاط لأول مرة عند فرويد سنة 1894 في مقالة عن عصاب القلق، بينما وصف لورنس فرانك الاختبار الإسقاطي عام 1939.","globalNumber":9},{"id":"m1-q10","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":10,"type":"mcq","promptHtml":"يتكون اختبار تفهم الموضوع للكبار (<span class=\"ltr\">TAT</span>) الذي أعدته كريستينا مورجان وهنري موراي عام 1935 بجامعة هارفارد من:","options":[{"id":"a","originalLabel":"أ","html":"10 بطاقات متماثلة من بقع الحبر"},{"id":"b","originalLabel":"ب","html":"7 بطاقات مصورة للمواقف العائلية"},{"id":"c","originalLabel":"ج","html":"30 صورة بالأبيض والأسود في 4 مجموعات متداخلة (كل مجموعة 19 بطاقة + بطاقة بيضاء)"},{"id":"d","originalLabel":"د","html":"صورتين من البطاقات المصورة (حيوانات وإنسان)"}],"correctOptionId":"c","explanationHtml":"هذه هي البنية الدقيقة لاختبار <span class=\"ltr\">TAT</span> لمورجان وموراي (1935).","globalNumber":10},{"id":"m1-q11","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":11,"type":"mcq","promptHtml":"وفقاً لتصنيف لندزي (<span class=\"ltr\">Lindsay</span>) للطرق الإسقاطية، أي نوع يُستخدم للتشخيص والعلاج معاً؟","options":[{"id":"a","originalLabel":"أ","html":"طرق التداعي"},{"id":"b","originalLabel":"ب","html":"طرق التكوين"},{"id":"c","originalLabel":"ج","html":"طرق الاختيار أو الترتيب"},{"id":"d","originalLabel":"د","html":"الطرق التعبيرية"}],"correctOptionId":"d","explanationHtml":"تشمل اختبارات الرسم بالخطوط أو الألوان وطرق اللعب والسيكودراما، وتتميز بأنها تُستخدم للتشخيص والعلاج معاً.","globalNumber":11},{"id":"m1-q12","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":12,"type":"mcq","promptHtml":"من هو العالم الذي اقتبس اختبار الاتجاهات العائلية لـ «ليديا جاكسون» وقننه للبيئة العربية عام 1979 في 7 بطاقات مصورة؟","options":[{"id":"a","originalLabel":"أ","html":"أحمد عبد الخالق"},{"id":"b","originalLabel":"ب","html":"مصطفى فهمي"},{"id":"c","originalLabel":"ج","html":"هيرمان رورشاخ"},{"id":"d","originalLabel":"د","html":"ممدوح الكناني"}],"correctOptionId":"b","explanationHtml":"اقتبس مصطفى فهمي اختبار ليديا جاكسون وقننه للبيئة العربية عام 1979 في 7 بطاقات مصورة تمثل 7 مواقف عائلية.","globalNumber":12},{"id":"m1-q13","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":13,"type":"tf","promptHtml":"يركز المستوى الأول من التشخيص (الكشف والتعرف المبدئي) على إجراء فحوصات طبية دقيقة مثل <span class=\"ltr\">EEG</span> و<span class=\"ltr\">CT Scan</span> بواسطة فريق متعدد التخصصات.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> يخص هذا <strong>المستوى الثاني (التشخيص الدقيق الشامل)</strong>؛ أما المستوى الأول (الكشف والتعرف المبدئي) فيتم في مراحل عمرية باكرة عبر مقابلة الوالدين (وخاصة الأم) بمشاركة المعلمين والأخصائيين وفحص اجتماعي أولي لبيان مدى حاجة الطفل للإحالة.","globalNumber":13},{"id":"m1-q14","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":14,"type":"tf","promptHtml":"في اختبار بقع الحبر لـ «رورشاخ»، تستقر البطاقات على 10 بطاقات متماثلة: 5 بالأبيض والأسود، و2 بالأحمر والرمادي، و3 متعددة الألوان.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"تستقر بطاقات رورشاخ على 10 بطاقات متماثلة بهذا التقسيم الدقيق (5 أبيض وأسود، 2 أحمر ورمادي، 3 متعددة الألوان).","globalNumber":14},{"id":"m1-q15","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":15,"type":"tf","promptHtml":"يُطبق اختبار تفهم الموضوع للأطفال (<span class=\"ltr\">CAT</span>) الذي وضعه ل. بيلاك وس. بيلاك على المراهقين والراشدين فقط.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> يُطبق اختبار <span class=\"ltr\">CAT</span> على <strong>الأطفال من 3 سنوات إلى 11 سنة</strong>، بينما يُطبق اختبار <span class=\"ltr\">TAT</span> على المراهقين والراشدين.","globalNumber":15},{"id":"m1-q16","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":16,"type":"tf","promptHtml":"يهدف العلاج الدوائي (<span class=\"ltr\">Pharmacotherapy</span>) للاضطرابات السلوكية إلى علاج الاضطراب الكامن نفسه بشكل مباشر، ويمكن الاقتصار عليه وحده دون علاج سلوكي أو أسري.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> العلاج الدوائي لا يعالج الاضطرابات الكامنة بشكل مباشر بل يستهدف الأعراض المصاحبة لأربعة اضطرابات، وأجمع الخبراء على <strong>عدم جواز اقتصار العلاج على الأدوية وحدها</strong> وضرورة دمجه مع العلاج بالتعلم والسلوكي وإشراك الأسرة.","globalNumber":16},{"id":"m1-q17","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":17,"type":"tf","promptHtml":"من الآثار الجانبية الخمسة المحتملة للعلاج الدوائي في الفصل الخامس: الأرق، فقدان الشهية، الرعاش، زيادة الاكتئاب، واضطرابات القلب.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"هذه هي الآثار الجانبية الخمسة المحتملة المذكورة في الفصل الخامس.","globalNumber":17},{"id":"m1-q18","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":18,"type":"essay","promptHtml":"قارن باختصار بين <strong>تقديرات الوالدين</strong> و<strong>تقديرات الأقران (الزملاء)</strong> من حيث الأداة/الآلية والملاحظات النقدية لكل منهما.","modelAnswerTitleHtml":"المقارنة بين تقديرات الوالدين وتقديرات الأقران","modelAnswerCards":[{"titleHtml":"تقديرات الوالدين","bodyHtml":"تُجمع بالمقابلات أو قوائم المراجعة والاستبيانات لمقارنة سلوك الطفل في البيت والمحيط الاجتماعي بإخوته وأقرانه؛ ودورها حاسم في الإحالة للعيادات النفسية، لكن يعيبها <strong>محدودية الملاحظة</strong> (النسيان أو عدم الانتظام) و<strong>تأثير وجود الملاحظ</strong> على استجابات الطفل."},{"titleHtml":"تقديرات الأقران","bodyHtml":"تُستخدم فيها <strong>المقاييس السوسيومترية</strong> لتقييم العلاقات الاجتماعية والتوافق المدرسي؛ والأطفال الأكبر سناً أقل تمركزاً حول ذواتهم وبالتالي أقدر على ملاحظة دلالات السلوك غير العادي بدقة مقارنة بالأطفال الصغار، وتُفسَّر بحذر."}],"globalNumber":18},{"id":"m1-q19","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":19,"type":"essay","promptHtml":"قارن باختصار بين <strong>التشخيص الطبي (<span class=\"ltr\">Medical</span>)</strong> و<strong>التشخيص النفسي التربوي (<span class=\"ltr\">Psycho-Educational</span>)</strong> من حيث المجال المستهدف والقائمون بالتشخيص.","modelAnswerTitleHtml":"المقارنة بين التشخيص الطبي والتشخيص النفسي التربوي","modelAnswerCards":[{"titleHtml":"التشخيص الطبي <span class=\"ltr\">(Medical)</span>","bodyHtml":"يستهدف تقييم السلامة العضوية والفسيولوجية والجهاز العصبي والوراثة، ويقوم به <strong>الأطباء والمتخصصون في الطب والعيادات السريرية</strong>."},{"titleHtml":"التشخيص النفسي التربوي <span class=\"ltr\">(Psycho-Educational)</span>","bodyHtml":"يستهدف تقييم جوانب النمو العقلي المعرفي والنفسي الانفعالي والسلوكي والأكاديمي، ويقوم به <strong>الأخصائي النفسي، وأخصائي التربية الخاصة، والأخصائي الاجتماعي، وأخصائي عيوب النطق والكلام</strong>."}],"globalNumber":19},{"id":"m1-q20","modelId":"model-1","modelTitle":"النموذج الأول — الفصل الخامس","partTitle":"الفصل الخامس: التشخيص والعلاج","chapter":"الفصل الخامس","originalNumber":20,"type":"essay","promptHtml":"قارن باختصار بين <strong>العلاج بالتعلم والتدريب السلوكي</strong> و<strong>إشراك عائلة الطفل والتأهيل الأسري</strong> من حيث المضمون والهدف الإكلينيكي.","modelAnswerTitleHtml":"المقارنة بين العلاج بالتعلم والسلوكي وإشراك الأسرة","modelAnswerCards":[{"titleHtml":"العلاج بالتعلم والتدريب السلوكي","bodyHtml":"يتعلم الطفل فيه كيفية تأثر الاضطراب بأفكاره وسلوكه ومزاجه ومشاعره مع برامج تدريب على <strong>المهارات الاجتماعية</strong>؛ وهدفه إكسابه مهارات التعامل الإيجابي مع الأقران والبالغين."},{"titleHtml":"إشراك عائلة الطفل والتأهيل الأسري","bodyHtml":"تدريب الأهل وأفراد العائلة على تقنيات واستراتيجيات تدبير وإدارة المشكلات السلوكية داخل البيئة المنزلية؛ وهدفه رفع كفاءة الأسرة وضمان نجاح العملية العلاجية."}],"globalNumber":20},{"id":"m2-q01","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":1,"type":"mcq","promptHtml":"وفقاً لدراسة <strong>سلوسكي وزملاؤه <span class=\"ltr\">(Slutske, 1997)</span></strong>، ما النسبة المئوية التي يفسرها التأثير الجيني في نشأة اضطرابات السلوك؟","options":[{"id":"a","originalLabel":"أ","html":"25%"},{"id":"b","originalLabel":"ب","html":"50%"},{"id":"c","originalLabel":"ج","html":"60%"},{"id":"d","originalLabel":"د","html":"71%"}],"correctOptionId":"d","explanationHtml":"أثبتت دراسة سلوسكي وزملاؤه (1997) أن التأثير الجيني يفسر 71% من نشأة اضطرابات السلوك.","globalNumber":21},{"id":"m2-q02","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":2,"type":"mcq","promptHtml":"بدأ العلاج السلوكي تاريخياً في الولايات المتحدة الأمريكية وجنوب أفريقيا وبريطانيا عام:","options":[{"id":"a","originalLabel":"أ","html":"1939"},{"id":"b","originalLabel":"ب","html":"1950"},{"id":"c","originalLabel":"ج","html":"1987"},{"id":"d","originalLabel":"د","html":"1997"}],"correctOptionId":"b","explanationHtml":"بدأ العلاج السلوكي تاريخياً في الولايات المتحدة الأمريكية وجنوب أفريقيا وبريطانيا عام 1950 كرد فعل للتحليل النفسي.","globalNumber":22},{"id":"m2-q03","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":3,"type":"mcq","promptHtml":"مَن هو رائد <strong>اتجاه التعلم الاجتماعي</strong> الذي ركّز على التعلم بالملاحظة والتقليد <span class=\"ltr\">(Observation &amp; Modeling)</span> وحدد 3 مصادر للتقليد و4 عوامل لاستمرار العدوان؟","options":[{"id":"a","originalLabel":"أ","html":"ألبرت باندورا <span class=\"ltr\">(Albert Bandura)</span>"},{"id":"b","originalLabel":"ب","html":"كارل روجرز <span class=\"ltr\">(Carl Rogers)</span>"},{"id":"c","originalLabel":"ج","html":"ألبرت إيليس <span class=\"ltr\">(Albert Ellis)</span>"},{"id":"d","originalLabel":"د","html":"سيجموند فرويد <span class=\"ltr\">(Sigmund Freud)</span>"}],"correctOptionId":"a","explanationHtml":"هو رائد اتجاه التعلم الاجتماعي الذي يركز على التعلم بالملاحظة والتقليد من 3 مصادر (الأسرة، الأقران، النماذج الرمزية كالتلفزيون) مع 4 عوامل لاستمرار العدوان.","globalNumber":23},{"id":"m2-q04","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":4,"type":"mcq","promptHtml":"أيٌّ من علماء الاتجاه المعرفي التالية أسماؤهم هو صاحب فرضية <strong>«الحديث الداخلي <span class=\"ltr\">(Self-Talk)</span>»</strong> ومفهوم <strong>«الدائرة الحية»</strong>؟","options":[{"id":"a","originalLabel":"أ","html":"آرون بيك <span class=\"ltr\">(Aaron Beck)</span>"},{"id":"b","originalLabel":"ب","html":"دونالد ميكينبوم <span class=\"ltr\">(Donald Meichenbaum)</span>"},{"id":"c","originalLabel":"ج","html":"ريمي <span class=\"ltr\">(Remy)</span>"},{"id":"d","originalLabel":"د","html":"بركوفيتش <span class=\"ltr\">(Bercovitch)</span>"}],"correctOptionId":"b","explanationHtml":"انطلق من فرضية «الحديث الداخلي <span class=\"ltr\">(Self-Talk)</span>» وصاغ مفهوم «الدائرة الحية» بين البناء المعرفي والحوار الداخلي.","globalNumber":24},{"id":"m2-q05","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":5,"type":"mcq","promptHtml":"أرجع العالم <strong>كارل روجرز <span class=\"ltr\">(Carl Rogers)</span></strong> أسباب السلوك المنحرف والمضطرب إلى:","options":[{"id":"a","originalLabel":"أ","html":"المعتقدات السلبية الثلاثية عن الذات والعالم والمستقبل"},{"id":"b","originalLabel":"ب","html":"القصور في مراحل معالجة المعلومات المعرفية الست"},{"id":"c","originalLabel":"ج","html":"حالة عدم التطابق بين الذات والخبرة وإحباط دوافع الأمن والحب والانتماء"},{"id":"d","originalLabel":"د","html":"خلل الكروموسومات الجنسية وهرمون الذكورة"}],"correctOptionId":"c","explanationHtml":"يرجع كارل روجرز السلوك المنحرف إلى عدم التطابق بين الذات والخبرة وإحباط دوافع الأمن والحب والانتماء، متأثراً بمبادئ روسو.","globalNumber":25},{"id":"m2-q06","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":6,"type":"mcq","promptHtml":"في أي سنة اعتمدت الجمعية الأمريكية للطب النفسي <span class=\"ltr\">(DSM-III-R)</span> التسمية الموحدة لاضطراب <span class=\"ltr\">ADHD</span> بعد أن أظهرت دراسة <strong>بورنو <span class=\"ltr\">(Porrino)</span></strong> أن قصور الانتباه وفرط النشاط عرضان لاضطراب واحد؟","options":[{"id":"a","originalLabel":"أ","html":"1845"},{"id":"b","originalLabel":"ب","html":"1987"},{"id":"c","originalLabel":"ج","html":"1992"},{"id":"d","originalLabel":"د","html":"2013"}],"correctOptionId":"b","explanationHtml":"اعتمدت الجمعية الأمريكية للطب النفسي <span class=\"ltr\">(DSM-III-R)</span> التسمية الموحدة للاضطراب عام 1987 بناءً على نتائج دراسة بورنو <span class=\"ltr\">(Porrino, 1988)</span>.","globalNumber":26},{"id":"m2-q07","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":7,"type":"mcq","promptHtml":"تبلغ نسبة انتشار اضطراب <span class=\"ltr\">ADHD</span> في <strong>أمريكا</strong> (حيث لا يُشترط وجود الأعراض الثلاثة معاً للتشخيص):","options":[{"id":"a","originalLabel":"أ","html":"3%"},{"id":"b","originalLabel":"ب","html":"5%"},{"id":"c","originalLabel":"ج","html":"10%"},{"id":"d","originalLabel":"د","html":"18%"}],"correctOptionId":"c","explanationHtml":"تبلغ النسبة في أمريكا 10% لعدم اشتراط وجود الأعراض الثلاثة معاً للتشخيص، بينما تبلغ في بريطانيا وأوروبا 5% لاشتراط الأعراض الثلاثة مجتمعة.","globalNumber":27},{"id":"m2-q08","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":8,"type":"mcq","promptHtml":"وفقاً للاتجاه البيولوجي في تفسير اضطراب <span class=\"ltr\">ADHD</span> (عند <strong>باركلي</strong> و<strong>ليهوهلا</strong> و<strong>فولت وزملاؤه</strong>)، كم تبلغ نسبة الخلل في رسم المخ؟","options":[{"id":"a","originalLabel":"أ","html":"25%"},{"id":"b","originalLabel":"ب","html":"39%"},{"id":"c","originalLabel":"ج","html":"60%"},{"id":"d","originalLabel":"د","html":"71%"}],"correctOptionId":"c","explanationHtml":"يرجع الاتجاه البيولوجي اضطراب <span class=\"ltr\">ADHD</span> عند باركلي وليهوهلا وفولت وزملائه إلى خلل في رسم المخ بنسبة 60% وتلف نسيج الدماغ ونقص إشارات الكالسيوم والدوبامين.","globalNumber":28},{"id":"m2-q09","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":9,"type":"mcq","promptHtml":"أشار الباحث <strong>ريف <span class=\"ltr\">(Reef, 2008)</span></strong> في تفسير الأسباب الوراثية لاضطراب <span class=\"ltr\">ADHD</span> إلى أن نسبة الأطفال مفرطي النشاط الذين كان آباؤهم مفرطي النشاط في طفولتهم تبلغ:","options":[{"id":"a","originalLabel":"أ","html":"17%"},{"id":"b","originalLabel":"ب","html":"25%"},{"id":"c","originalLabel":"ج","html":"50%"},{"id":"d","originalLabel":"د","html":"60%"}],"correctOptionId":"b","explanationHtml":"أشار الباحث ريف <span class=\"ltr\">(Reef, 2008)</span> إلى أن 25% من الأطفال مفرطي النشاط كان آباؤهم مفرطي النشاط في طفولتهم.","globalNumber":29},{"id":"m2-q10","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":10,"type":"mcq","promptHtml":"وفقاً لمحكات الدليل التشخيصي <span class=\"ltr\">DSM-5</span> لتشخيص اضطراب <span class=\"ltr\">ADHD</span>، يُشترط توافر <strong>6 أعراض فأكثر</strong> لمدة لا تقل عن <strong>6 أشهر</strong> على أن تظهر الأعراض قبل سن:","options":[{"id":"a","originalLabel":"أ","html":"6 سنوات"},{"id":"b","originalLabel":"ب","html":"8 سنوات"},{"id":"c","originalLabel":"ج","html":"10 سنوات"},{"id":"d","originalLabel":"د","html":"12 سنة"}],"correctOptionId":"d","explanationHtml":"تتطلب محكات دليل <span class=\"ltr\">DSM-5</span> توافر 6 أعراض فأكثر لمدة 6 أشهر قبل سن 12 سنة.","globalNumber":30},{"id":"m2-q11","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":11,"type":"mcq","promptHtml":"وفقاً لدراسة <strong>الزات (2006)</strong> حول الآثار الجانبية للعقاقير الطبية المستخدمة في علاج <span class=\"ltr\">ADHD</span>، ما النسبة المئوية للأطفال الذين يعانون من <strong>التعب العام والتشويش</strong>؟","options":[{"id":"a","originalLabel":"أ","html":"17%"},{"id":"b","originalLabel":"ب","html":"39%"},{"id":"c","originalLabel":"ج","html":"50%"},{"id":"d","originalLabel":"د","html":"60%"}],"correctOptionId":"b","explanationHtml":"أوضحت دراسة الزات (2006) معاناة 39% من الأطفال من مشكلات واضحة مثل التعب العام والتشويش (بينما 50% غثيان ودوار، و17% خمول وضعف طاقة وإسهال وانتفاخ وتوتر عضلي واضطراب مزاج وفقدان شهية).","globalNumber":31},{"id":"m2-q12","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":12,"type":"mcq","promptHtml":"وفقاً للشروط الخمسة لنجاح العلاج التربوي لاضطراب <span class=\"ltr\">ADHD</span> عند <strong>عبد الرحمن سليمان (2014)</strong>، يتكون فريق العمل المدرسي من: مدير المدرسة، المعلم المخصص للتدريس، الأخصائي النفسي، الأخصائي الاجتماعي، و:","options":[{"id":"a","originalLabel":"أ","html":"طبيب الأعصاب"},{"id":"b","originalLabel":"ب","html":"الزائرة الصحية أو الممرضة"},{"id":"c","originalLabel":"ج","html":"ولي الأمر"},{"id":"d","originalLabel":"د","html":"أخصائي التخاطب"}],"correctOptionId":"b","explanationHtml":"يتكون فريق العمل المدرسي الخماسي من مدير المدرسة، المعلم المخصص للتدريس، الأخصائي النفسي، الأخصائي الاجتماعي، والزائرة الصحية أو الممرضة.","globalNumber":32},{"id":"m2-q13","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":13,"type":"tf","promptHtml":"نبّه <strong>وارد وأورلانسكي (1988)</strong> إلى أن وجود خلل فسيولوجي يعني بالضرورة أنه السبب المباشر الوحيد لاضطراب السلوك.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> نبّه وارد وأورلانسكي (1988) إلى أن وجود خلل فسيولوجي <strong>لا يعني بالضرورة أنه السبب المباشر</strong>، بل قد يكون مصاحباً للاضطراب بطريقة غير معروفة.","globalNumber":33},{"id":"m2-q14","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":14,"type":"tf","promptHtml":"في بناء الشخصية عند <strong>فرويد</strong>، يعمل <strong>الأنا الأعلى <span class=\"ltr\">(Super Ego)</span></strong> وفقاً لـ «مبدأ الواقع» للتوفيق بين الهو والبيئة.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> الذي يعمل وفق «مبدأ الواقع» هو <strong>الأنا <span class=\"ltr\">(Ego)</span></strong>؛ أما <strong>الأنا الأعلى <span class=\"ltr\">(Super Ego)</span></strong> فهو مستودع الأخلاق والضمير ويسعى للكمال وليس اللذة أو الواقع.","globalNumber":34},{"id":"m2-q15","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":15,"type":"tf","promptHtml":"حددت <strong>مفيدة بن حفيظ (2014)</strong> أربعة عوامل رئيسية يرجع إليها السلوكيون اضطراب الانتباه.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"أرجعت مفيدة بن حفيظ (2014) اضطراب الانتباه عند السلوكيين إلى 4 عوامل رئيسية (الفشل في اكتساب سلوك مناسب، تعلم أساليب غير مناسبة، تناقض المواقف، وربط الاستجابات بمنبهات جديدة).","globalNumber":35},{"id":"m2-q16","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":16,"type":"tf","promptHtml":"تُعد عقاقير <strong>الرتالين <span class=\"ltr\">(Ritalin)</span></strong> و<strong>السايلرت <span class=\"ltr\">(Cylert)</span></strong> و<strong>الدكسدرين <span class=\"ltr\">(Dexedrine)</span></strong> من المهدئات التي تؤثر سلباً على الأداء المعرفي للطفل.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> هذه العقاقير <strong>ليست من المهدئات</strong> بل محفزات للجهاز العصبي المركزي تنشط القشرة المخية للسيطرة على ما تحت القشرة، و<strong>لا تؤثر سلباً على الأداء المعرفي</strong> بل تساعد الطفل على التعلم.","globalNumber":36},{"id":"m2-q17","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":17,"type":"tf","promptHtml":"في العلاج التربوي، يجلس الطفل المصاب بتشتت الانتباه في الصفوف الخلفية بعيداً عن السبورة لتقليل توتره داخل الفصل.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> يجلس الطفل في <strong>الصفوف الأمامية</strong> بالقرب من المعلم والسبورة، ويكون <strong>ظهره تجاه بقية التلاميذ</strong> لتفادي المثيرات والمشتتات البصرية داخل الفصل.","globalNumber":37},{"id":"m2-q18","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السابع","originalNumber":18,"type":"essay","promptHtml":"قارن باختصار بين <strong>الطفل العادي</strong> و<strong>الطفل المصاب بـ <span class=\"ltr\">ADHD</span></strong> من حيث الانتباه للمهام المحببة (ألعاب/تلفاز) مقابل الانتباه للمهام الذهنية المحايدة أو المملة.","modelAnswerTitleHtml":"المقارنة بين الطفل العادي وطفل <span class=\"ltr\">ADHD</span>","modelAnswerCards":[{"titleHtml":"الانتباه للمهام المحببة (ألعاب/تلفاز)","bodyHtml":"كلاهما (الطفل العادي وطفل <span class=\"ltr\">ADHD</span>) ينتبه ويفضلها بسهولة لأنها ممتعة ولا تتطلب جهداً عقلياً مكثفاً."},{"titleHtml":"الانتباه للمهام الذهنية المحايدة أو المملة","bodyHtml":"<strong>الطفل العادي</strong> يستطيع إجبار نفسه على المتابعة والانتباه للموقف؛ بينما <strong>طفل <span class=\"ltr\">ADHD</span></strong> يعجز تماماً عن مواصلة الانتباه للمهام التي تتطلب جهداً عقلياً مستمراً."}],"globalNumber":38},{"id":"m2-q19","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصل السادس","originalNumber":19,"type":"essay","promptHtml":"قارن باختصار بين <strong>نموذج آرون بيك <span class=\"ltr\">(Aaron Beck)</span></strong> و<strong>نموذج كريك ودودج <span class=\"ltr\">(Creek &amp; Dodge)</span></strong> في الاتجاه المعرفي من حيث الفكرة الأساسية وعدد المكونات أو المراحل.","modelAnswerTitleHtml":"المقارنة بين آرون بيك وكريك ودودج","modelAnswerCards":[{"titleHtml":"آرون بيك <span class=\"ltr\">(Aaron Beck)</span>","bodyHtml":"يفسر الاضطرابات في ضوء <strong>المعتقدات السلبية الثلاثية</strong> عن (الذات، العالم، المستقبل)، ويرى أن رد الفعل يمر عبر <strong>3 مستويات معرفية</strong> (الأفكار الأوتوماتيكية، أسلوب التفاعل مع المثير، والمعتقدات والافتراضات)."},{"titleHtml":"كريك ودودج <span class=\"ltr\">(Creek &amp; Dodge)</span>","bodyHtml":"يفسران السلوك المنحرف والعدواني بالقصور أو الانحراف في أنماط معالجة المعلومات عبر <strong>6 مراحل</strong> (كشف وترميز المثيرات، تفسيرها وإعزاؤها، تحديد الأهداف، استدعاء الاستجابة، تقييمها واختيار الأنسب، وتفعيل الاستجابة)."}],"globalNumber":39},{"id":"m2-q20","modelId":"model-2","modelTitle":"النموذج الثاني — الفصلان السادس والسابع","partTitle":"الفصلان السادس والسابع: النظريات واضطراب ADHD","chapter":"الفصلان 6 و7","originalNumber":20,"type":"essay","promptHtml":"قارن باختصار بين تفسير <strong>اتجاه التحليل النفسي</strong> للسلوك المضطرب عموماً (عند فرويد) وتفسيره لاضطراب <span class=\"ltr\">ADHD</span> (عند فرويد وعبد ربه، 2014).","modelAnswerTitleHtml":"المقارنة بين التحليل النفسي في الفصل السادس والسابع","modelAnswerCards":[{"titleHtml":"الفصل السادس (السلوك المضطرب عموماً عند فرويد)","bodyHtml":"ينشأ الاضطراب نتيجة صراع غير محسوم بين أنساق الجهاز النفسي الثلاثة (الهو، الأنا، الأنا الأعلى)، أو عجز الأنا، أو غياب الأنا الأعلى، أو كبت الرغبات في اللاشعور ولجوء الأنا للعدوان البديل وميكانيزمات الدفاع."},{"titleHtml":"الفصل السابع (<span class=\"ltr\">ADHD</span> عند فرويد وعبد ربه، 2014)","bodyHtml":"يرجع إلى التدليل الخاطئ (الذي يجعل الطفل يتوقع إشباعاً مباشراً ويضع نفسه فوق الآخرين)، والتفسير الذاتي الخاطئ للمواقف، ومخزون الطاقة النفسية والدوافع البدائية الباحثة عن المتعة، ومسؤولية الوالدين عن إحداث الإحباط أو العجز عن تعليم الطفل التسامي."}],"globalNumber":40},{"id":"m3a-q01","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":1,"type":"mcq","promptHtml":"أيٌّ من العبارات التالية يعبر بدقة عن دور <strong>الوراثة</strong> في إحداث الاضطراب السلوكي؟","options":[{"id":"a","originalLabel":"أ","html":"تنقل الوراثة كافة الخصائص السلوكية المضطربة جاهزة ومباشرة من الآباء للأبناء"},{"id":"b","originalLabel":"ب","html":"تنقل الوراثة الإمكانيات والتركيب الذي ينشأ عنه «الاستعداد النفسي والبيولوجي» للاضطراب وتتفاعل ديناميكياً مع البيئة"},{"id":"c","originalLabel":"ج","html":"يقتصر أثر البيئة على السلوك السوي ولا يؤثر على الاستعداد الوراثي"},{"id":"d","originalLabel":"د","html":"لا علاقة لشذوذ الكروموسومات أو دراسات التوائم بالسلوك المضطرب"}],"correctOptionId":"b","explanationHtml":"الوراثة لا تنقل الخصائص السلوكية المضطربة مباشرة من الآباء للأبناء، بل تنقل الاستعداد النفسي والبيولوجي الذي تتفاعل معه البيئة فتضعفه أو تدعمه وتبرزه.","globalNumber":41},{"id":"m3a-q02","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":2,"type":"mcq","promptHtml":"عندما يولّد القصور أو العيب البدني (مثل قصر القامة غير العادي أو ضعف البصر أو الصمم) مشاعر النقص والحرج، قد يلجأ الفرد إلى ميكانيزم دفاعي يتحول عند انحرافه إلى سلوك مضطرب أو عدواني، ويُسمى هذا السلوك بـ:","options":[{"id":"a","originalLabel":"أ","html":"السلوك الآلي"},{"id":"b","originalLabel":"ب","html":"السلوك التعويضي"},{"id":"c","originalLabel":"ج","html":"السلوك الفج"},{"id":"d","originalLabel":"د","html":"السلوك الانسحابي"}],"correctOptionId":"b","explanationHtml":"تُولّد الإعاقات الجسدية والحسية مشاعر النقص والحرج، فيلجأ الفرد إلى «السلوك التعويضي» كميكانيزم دفاعي قد يحيد عن مساره السوي ليتحول إلى سلوك مضطرب أو عدواني.","globalNumber":42},{"id":"m3a-q03","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":3,"type":"mcq","promptHtml":"يؤدي <strong>الحرمان من الأم والرعاية الوالدية</strong> (خاصة عند النشأة في مؤسسات دور الرعاية) إلى تأخر ملحوظ في مستويات النمو يظهر بوضوح خلال الفترة العمرية من:","options":[{"id":"a","originalLabel":"أ","html":"السنة الأولى وحتى الرابعة من العمر"},{"id":"b","originalLabel":"ب","html":"السنة الرابعة وحتى الثامنة من العمر"},{"id":"c","originalLabel":"ج","html":"السنة السادسة وحتى الثانية عشرة من العمر"},{"id":"d","originalLabel":"د","html":"مرحلة المراهقة فقط"}],"correctOptionId":"a","explanationHtml":"أكدت الدراسات عبر الثقافات أن الحرمان من الأم والرعاية الوالدية في مؤسسات دور الرعاية يؤدي إلى تأخر ملحوظ في النمو من السنة الأولى وحتى الرابعة من العمر، ويزداد كلما طالت مدة البقاء بالمؤسسة.","globalNumber":43},{"id":"m3a-q04","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":4,"type":"mcq","promptHtml":"أيٌّ من المظاهر الخمسة لـ <strong>الإهمال العاطفي</strong> يُقصد به «حرمان الطفل من كافة المثيرات والمنبهات، مما يولد لديه الإحساس بالمظلومية والعدوانية ويضر بنموه العقلي والاجتماعي والعاطفي»؟","options":[{"id":"a","originalLabel":"أ","html":"النبذ والرفض"},{"id":"b","originalLabel":"ب","html":"عزل الطفل"},{"id":"c","originalLabel":"ج","html":"تجاهل الطفل"},{"id":"d","originalLabel":"د","html":"إفساد الطفل"}],"correctOptionId":"c","explanationHtml":"تجاهل الطفل هو حرمانه من كافة المثيرات والمنبهات، مما يولد لديه الإحساس بالمظلومية والعدوانية ويضر بنموه العقلي والاجتماعي والعاطفي.","globalNumber":44},{"id":"m3a-q05","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":5,"type":"mcq","promptHtml":"الفيلسوف الذي ورد في التراث النفسي أنه ذكر أن «السلوك الإجرامي وحب الثروة» مرتبطان هو:","options":[{"id":"a","originalLabel":"أ","html":"أرسطو"},{"id":"b","originalLabel":"ب","html":"أفلاطون"},{"id":"c","originalLabel":"ج","html":"سقراط"},{"id":"d","originalLabel":"د","html":"روسو"}],"correctOptionId":"b","explanationHtml":"ورد في التراث النفسي أن أفلاطون ذكر أن «السلوك الإجرامي وحب الثروة» مرتبطان، وتوصلت العديد من الدراسات إلى أن المنحرفين كانوا من أسر فقيرة.","globalNumber":45},{"id":"m3a-q06","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":6,"type":"mcq","promptHtml":"ما <strong>«العلة النفسية»</strong> لالتزام المعلم بالقاعدة الأولى في علاقته بالتلميذ (تقديم الأفكار والمعلومات بطريقة لا تسبب الخوف)؟","options":[{"id":"a","originalLabel":"أ","html":"لأن الموقف التعليمي الجديد يشتمل على عنصر «المخاطرة» من جهة إدراك الطفل له، وإذا لم يُقدَّم بسلاسة يشعر التلميذ بالارتباك والخوف"},{"id":"b","originalLabel":"ب","html":"لأن ذلك يمنع التلميذ من الشعور بالنقص والخجل أمام زملائه"},{"id":"c","originalLabel":"ج","html":"لأن ذلك يبعث في نفسه الارتياح والتقدير عند الوقوف على نواحي القصور"},{"id":"d","originalLabel":"د","html":"لأن الاستعجال قبل إتقان المهارة السابقة يولد الكراهية والعداء"}],"correctOptionId":"a","explanationHtml":"هذه هي العلة النفسية الدقيقة للقاعدة الأولى (تقديم الأفكار والمعلومات بطريقة لا تسبب الخوف).","globalNumber":46},{"id":"m3a-q07","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":7,"type":"mcq","promptHtml":"استخدام المعلم للألفاظ الجارحة أو تقريع التلميذ وإحراجه أمام أقرانه يؤدي نفسياً إلى:","options":[{"id":"a","originalLabel":"أ","html":"شعوره بالاطمئنان والسكينة لوجود سند بجانبه"},{"id":"b","originalLabel":"ب","html":"شعوره بالنقص والخجل، وتحوّل مشاعره تجاه المعلم إلى الكراهية والعداء"},{"id":"c","originalLabel":"ج","html":"تنمية مفهوم الذات الإيجابي عبر المرآة الاجتماعية"},{"id":"d","originalLabel":"د","html":"زيادة قدرته على استيعاب المعلومات داخل حجرة الدراسة"}],"correctOptionId":"b","explanationHtml":"هذه هي العلة النفسية للقاعدة الرابعة (تجنب الكلمات الجارحة والإحراج أمام الزملاء).","globalNumber":47},{"id":"m3a-q08","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":8,"type":"mcq","promptHtml":"في أيٍّ من الأسباب الأربعة لأهمية <strong>جماعة الرفاق</strong> يميل الأطفال إلى رؤية وتقييم أنفسهم من خلال أعين أقرانهم فيستخدمونهم كـ «مرآة»؟","options":[{"id":"a","originalLabel":"أ","html":"ممارسة علاقات على قدم المساواة"},{"id":"b","originalLabel":"ب","html":"تحقيق الاستقلالية وتكوين قوة متميزة"},{"id":"c","originalLabel":"ج","html":"اكتساب الأدوار والمشاركة الوجدانية"},{"id":"d","originalLabel":"د","html":"تنمية مفهوم الذات"}],"correctOptionId":"d","explanationHtml":"يُسهم الأقران في تنمية مفهوم الذات لأن الأطفال يميلون إلى رؤية وتقييم أنفسهم من خلال أعين أقرانهم، فيستخدمون جماعة الرفاق كـ «مرآة».","globalNumber":48},{"id":"m3a-q09","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":9,"type":"mcq","promptHtml":"تُرجع المعاجم العربية (مثل <strong>الصاغاني</strong> و<strong>الفراهيدي</strong>) لفظ «اضطراب» إلى:","options":[{"id":"a","originalLabel":"أ","html":"الجمود والانغلاق النفسي"},{"id":"b","originalLabel":"ب","html":"الحركة وعدم الثبات"},{"id":"c","originalLabel":"ج","html":"القصور العقلي والعضوي"},{"id":"d","originalLabel":"د","html":"الانحراف الأخلاقي المتعمد"}],"correctOptionId":"b","explanationHtml":"تُرجع المعاجم العربية كالصاغاني والفراهيدي لفظ «اضطراب» إلى الحركة وعدم الثبات، فيقال «اضطرب القلب» أي رجف وتحرك من الفزع.","globalNumber":49},{"id":"m3a-q10","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":10,"type":"mcq","promptHtml":"من المصطلحات البديلة للاضطرابات الانفعالية والسلوكية في التراث النفسي:","options":[{"id":"a","originalLabel":"أ","html":"الإعاقة الانفعالية، وسوء التوافق"},{"id":"b","originalLabel":"ب","html":"التأخر العقلي، والفوبيا"},{"id":"c","originalLabel":"ج","html":"الإشراط الإجرائي، والكبت"},{"id":"d","originalLabel":"د","html":"السلوك الآلي، والسلوك المنعكس"}],"correctOptionId":"a","explanationHtml":"هما المصطلحان البديلان المذكوران في التراث النفسي للاضطرابات الانفعالية والسلوكية.","globalNumber":50},{"id":"m3a-q11","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":11,"type":"mcq","promptHtml":"في تصنيف <strong>شيفر وميلمان <span class=\"ltr\">(Schaefer &amp; Millman, 2001)</span></strong> السداسي لاضطرابات السلوك لدى الأطفال، تندرج أمثلة «مص الأصابع، واضطرابات الأكل، واللزمات» تحت فئة:","options":[{"id":"a","originalLabel":"أ","html":"السلوك غير الناضج"},{"id":"b","originalLabel":"ب","html":"السلوك المرتبط بعدم الشعور بالأمن"},{"id":"c","originalLabel":"ج","html":"اضطراب العادات"},{"id":"d","originalLabel":"د","html":"السلوكيات اللااجتماعية"}],"correctOptionId":"c","explanationHtml":"يشمل اضطراب العادات عند شيفر وميلمان (2001) مص الأصابع، واضطرابات الأكل، واللزمات.","globalNumber":51},{"id":"m3a-q12","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":12,"type":"mcq","promptHtml":"لا يزيد متوسط ذكاء الأطفال المضطربين انفعالياً وسلوكياً عن:","options":[{"id":"a","originalLabel":"أ","html":"70 درجة"},{"id":"b","originalLabel":"ب","html":"80 درجة"},{"id":"c","originalLabel":"ج","html":"90 درجة"},{"id":"d","originalLabel":"د","html":"100 درجة"}],"correctOptionId":"c","explanationHtml":"لا يزيد متوسط ذكاء الأطفال المضطربين انفعالياً وسلوكياً عن 90 درجة، ويقع بعضهم ضمن فئة بطيئي التعلم.","globalNumber":52},{"id":"m3a-q13","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":13,"type":"tf","promptHtml":"يقتصر أثر الوضع الاقتصادي للأسرة كسبب للاضطراب السلوكي على الفقر فقط، بينما يقي الثراء المفرط الأطفال من الاضطرابات السلوكية.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> الثراء المفرط أيضاً قد يسبب الاضطراب؛ لأن حرص الوالدين المفرط على جمع المال يستهلك طاقتهما خارج المنزل ويعجزان عن إشباع الحب والحنان ومتابعة وتقويم سلوكيات الأبناء الخاطئة.","globalNumber":53},{"id":"m3a-q14","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":14,"type":"tf","promptHtml":"من شروط حجرة الدراسة السوية جودة التهوية، ونظافة الغرفة ومناسبتها بمقاعد تلائم أعمار التلاميذ الزمنية، وتوافر المرافق الصحية.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"هذه هي الشروط الثلاثة لحجرة الدراسة السوية (جودة التهوية، النظافة والمقاعد المناسبة للأعمار، وتوافر المرافق الصحية).","globalNumber":54},{"id":"m3a-q15","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":15,"type":"tf","promptHtml":"يتسبب اكتظاظ الفصول وسوء المبنى المدرسي في شيوع التوتر والإجهاد النفسي، وتعطيل الوظيفة الاجتماعية للمدرسة وفقدان ثلاثة أدوار رئيسية لها.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"يؤدي اكتظاظ الفصول وسوء المبنى المدرسي إلى شيوع التوتر والإجهاد النفسي وتعطيل الوظيفة الاجتماعية للمدرسة وفقدان أدوارها الثلاثة.","globalNumber":55},{"id":"m3a-q16","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":16,"type":"tf","promptHtml":"تتحدد خطورة وسائل الإعلام في توجيه السلوك نحو الانحراف في عرض الجريمة بطريقة مشوقة فقط دون التأثير على هيبة القانون أو التعاطف مع المجرمين.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> تتحدد خطورة وسائل الإعلام في ثلاث طرق معاً: عرض الجريمة بطريقة مشوقة وإضفاء طابع البطولة، وعرض حياة الترف للمجرمين لتكوين تعاطف مجتمعي معهم، وتنمية الشعور المعادي للسلطات والقوانين مما يقلل من هيبة القانون.","globalNumber":56},{"id":"m3a-q17","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":17,"type":"tf","promptHtml":"يُعد الاضطراب الانفعالي أو السلوكي عضوياً في أساسه، كما أن الفرق بين السواء واللاسواء هو فرق في النوع وليس في الدرجة.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> الاضطراب الانفعالي أو السلوكي وظيفي وليس عضوياً، والفرق بين السواء واللاسواء هو فرق في الدرجة وليس في النوع.","globalNumber":57},{"id":"m3a-q18","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":18,"type":"essay","promptHtml":"<strong>علل:</strong> لماذا يرتبط التأخر العقلي وانخفاض الذكاء بالتورط في الاضطرابات السلوكية؟ (اذكر السببين الواردين في المصدر).","modelAnswerTitleHtml":"تعليل ارتباط التأخر العقلي وانخفاض الذكاء بالاضطرابات السلوكية","modelAnswerCards":[{"titleHtml":"السبب الأول","bodyHtml":"أن الشخص منخفض الذكاء يعجز دائماً عن إدراك مضمون القواعد الاجتماعية المنظمة للسلوك."},{"titleHtml":"السبب الثاني","bodyHtml":"عجزهم عن فهم طبيعة أفعالهم ونتائجها، وحتى لو أدركوها فهم ذوو إرادة ضعيفة لن تمكنهم من الحد من الدوافع والمنع من الإقدام على الأفعال المنحرفة."}],"globalNumber":58},{"id":"m3a-q19","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الرابع","originalNumber":19,"type":"essay","promptHtml":"اذكر <strong>القواعد الثلاث المتبقية</strong> من قواعد علاقة المعلم بالتلميذ (إبداء الاستعداد الدائم للمساعدة، التدرج وعدم استعجال إتقان المهارات، المشاركة الوجدانية والوقوف على نواحي القصور) مع توضيح <strong>«العلة النفسية»</strong> لكل منها، واذكر <strong>الأدوار الثلاثة</strong> التي تفقدها المدرسة عند اكتظاظ الفصول.","modelAnswerTitleHtml":"القواعد الثلاث المتبقية وعلتها النفسية + الأدوار الثلاثة المفقودة","modelAnswerCards":[{"titleHtml":"إبداء الاستعداد الدائم للمساعدة","bodyHtml":"العلة النفسية هي أن حرص المعلم على حل المشكلات والمتاعب يولد لدى التلاميذ شعوراً بالاطمئنان والسكينة ووجود من يقف بجانبهم عند الحاجة."},{"titleHtml":"التدرج وعدم استعجال إتقان المهارات","bodyHtml":"العلة النفسية هي أن نقل التلاميذ لمهارة تالية قبل إتقان السابقة يولد الخوف والارتباك، والواجب بث الطمأنينة وتنمية الثقة وإعطاء إيحاءات إيجابية بالإتقان بالجد والاجتهاد."},{"titleHtml":"المشاركة الوجدانية والوقوف على نواحي القصور","bodyHtml":"العلة النفسية هي أن التعامل التربوي السليم القائم على المشاركة الوجدانية يبعث في نفس التلميذ الارتياح والشعور بالتقدير والاهتمام والاحترام."},{"titleHtml":"الأدوار الثلاثة التي تفقدها المدرسة عند اكتظاظ الفصول","bodyHtml":"(1) تنمية وتقوية العلاقات الاجتماعية بين التلاميذ، (2) إكساب الأطفال مهارات التعاون وإشاعة المحبة بينهم، (3) غرس أسس الانتماء للمؤسسة والمجتمع."}],"globalNumber":59},{"id":"m3a-q20","modelId":"model-3a","modelTitle":"النموذج الثالث (الجزء أ) — الفصل الرابع والثالث","partTitle":"الفصل الرابع والثالث: أسباب الاضطرابات ومفهومها وتصنيفها","chapter":"الفصل الثالث","originalNumber":20,"type":"essay","promptHtml":"<strong>قارن</strong> في ضوء تصنيف <strong>شيفر وميلمان (2001)</strong> بين فئة <strong>«السلوك غير الناضج»</strong> وفئة <strong>«السلوكيات اللااجتماعية»</strong> مع ذكر أمثلة لكل منهما، وبيّن باختصار الفرق بين الاضطرابات الموجهة نحو الخارج والموجهة نحو الداخل في تصنيف <span class=\"ltr\">DSM-IV (2000)</span>.","modelAnswerTitleHtml":"المقارنة بين فئتي شيفر وميلمان (2001) وبُعدَي <span class=\"ltr\">DSM-IV (2000)</span>","modelAnswerCards":[{"titleHtml":"عند شيفر وميلمان (2001)","bodyHtml":"<strong>السلوك غير الناضج</strong> يشمل النشاط الزائد، وضعف الانتباه والتشتت، والاعتمادية الزائدة؛ بينما <strong>السلوكيات اللااجتماعية</strong> تشمل العصيان، ونوبات الغضب، والكذب، والغش، والكلام البذيء، وإشعال الحرائق، والتخريب، والهروب من البيت والمدرسة."},{"titleHtml":"في تصنيف <span class=\"ltr\">DSM-IV (2000)</span>","bodyHtml":"<strong>الاضطرابات الموجهة نحو الخارج <span class=\"ltr\">(Externalizing Disorders)</span></strong> تسبب صعوبات في تفاعل الطفل مع العالم الخارجي وفشل السيطرة على السلوك وفق توقعات الآخرين (كالنشاط الزائد وقصور الانتباه والسلوك القهري واضطرابات التصرف)؛ أما <strong>الاضطرابات الموجهة نحو الداخل <span class=\"ltr\">(Internalizing Disorders)</span></strong> فتؤثر على عالم الطفل الداخلي كالاكتئاب والقلق وتتطلب مراعاة الخصوصية النمائية لعدم قدرة الأطفال على التعبير اللفظي المباشر كالراشدين."}],"globalNumber":60},{"id":"m3b-q01","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":1,"type":"mcq","promptHtml":"يُعرَّف <strong>السلوك</strong> في الفصل الثاني بأنه:","options":[{"id":"a","originalLabel":"أ","html":"الأفعال الظاهرة التي يمكن ملاحظتها بالعين المجردة فقط"},{"id":"b","originalLabel":"ب","html":"كافة الأفعال والنشاطات التي تصدر عن الفرد، سواء كانت ظاهرة أم غير ظاهرة"},{"id":"c","originalLabel":"ج","html":"الاستجابات اللاإرادية التي تقوم بها أجهزة الجسم الداخلية فقط"},{"id":"d","originalLabel":"د","html":"الحالات الوجدانية الداخلية التي تصاحبها اضطرابات فسيولوجية"}],"correctOptionId":"b","explanationHtml":"هذا هو التعريف المعتمد للسلوك في مطلع الفصل.","globalNumber":61},{"id":"m3b-q02","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":2,"type":"mcq","promptHtml":"تختلف النظريات النفسية في نظرتها إلى <strong>السلوك الظاهر</strong>؛ حيث تعتبره <strong>نظرية التحليل النفسي</strong> مجرد نتاج لاضطرابات نفسية داخلية، بينما ترى <strong>النظرية السلوكية</strong> أنه:","options":[{"id":"a","originalLabel":"أ","html":"غير قابل للقياس أو التنبؤ به"},{"id":"b","originalLabel":"ب","html":"يقتصر على السلوك الفطري والآلي فقط"},{"id":"c","originalLabel":"ج","html":"ظاهرة قائمة بذاتها وتستحق الدراسة"},{"id":"d","originalLabel":"د","html":"لا يتأثر بالعوامل البيئية المحيطة"}],"correctOptionId":"c","explanationHtml":"تؤكد النظرية السلوكية على أهمية دراسة السلوك الظاهر بوصفه ظاهرة قائمة بذاتها وتستحق الدراسة، على عكس التحليل النفسي الذي يراه مجرد نتاج لاضطرابات نفسية داخلية.","globalNumber":62},{"id":"m3b-q03","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":3,"type":"mcq","promptHtml":"أيٌّ من أنواع السلوك التالية يُعد من اختصاص <strong>علم وظائف الأعضاء (الفسيولوجيا)</strong> وليس من اختصاص العلوم السلوكية، رغم أن خلله يترك أثراً نفسياً ضاراً؟","options":[{"id":"a","originalLabel":"أ","html":"السلوك المنعكس"},{"id":"b","originalLabel":"ب","html":"السلوك الآلي"},{"id":"c","originalLabel":"ج","html":"السلوك الفردي"},{"id":"d","originalLabel":"د","html":"السلوك الاجتماعي"}],"correctOptionId":"b","explanationHtml":"السلوك الآلي (مثل عمل الجهاز الهضمي والدموي والإفرازات الهرمونية) ليس من اختصاص العلوم السلوكية بل من اختصاص علم وظائف الأعضاء (الفسيولوجيا)، وإن كان خلله يترك أثراً نفسياً ضاراً.","globalNumber":63},{"id":"m3b-q04","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":4,"type":"mcq","promptHtml":"يُقصد بـ <strong>«السلوك الجماعي»</strong> ضمن تصنيف أنواع السلوك الإنساني الـ 11:","options":[{"id":"a","originalLabel":"أ","html":"علاقة الفرد بالجماعة التي ينتمي إليها كاحترام الابن لوالده"},{"id":"b","originalLabel":"ب","html":"اتفاق مجموعة من الأفراد على نمط سلوكي معين قد يخالف السلوكيات الشائعة في المجتمع ويُنسب للجماعة ككل (كسلوكيات بعض الطوائف المذهبية أو الدينية)"},{"id":"c","originalLabel":"ج","html":"الاستجابة التلقائية لمواقف الحياة اليومية التي تخص الفرد وحده"},{"id":"d","originalLabel":"د","html":"السلوك الذي يتعلمه الفرد من البيئة بفضل تفوق مستوى ذكائه"}],"correctOptionId":"b","explanationHtml":"السلوك الجماعي يُنسب للجماعة ككل وليس لأحد أفرادها لزوال التمييز الفردي.","globalNumber":64},{"id":"m3b-q05","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":5,"type":"mcq","promptHtml":"يمر ميكانيزم <strong>«السلوك المحفز»</strong> بثلاث خطوات متتابعة هي:","options":[{"id":"a","originalLabel":"أ","html":"المثير ← الكبت ← التفكك السلوكي"},{"id":"b","originalLabel":"ب","html":"الإدراك ← التنفيذ السلوكي ← الحصول على المعلومات المرتدة <span class=\"ltr\">(Feed-back)</span>"},{"id":"c","originalLabel":"ج","html":"الفشل ← الإحباط ← السلوك العدواني"},{"id":"d","originalLabel":"د","html":"الغريزة ← الإشراط ← الانطفاء"}],"correctOptionId":"b","explanationHtml":"السلوك المحفز هو سلوك مرغوب موجه لهدف يمر بالإدراك ثم وضع وسائل وتنفيذ سلوكي ثم معلومات مرتدة (إيجابية بالنجاح أو سلبية بعدم التطابق).","globalNumber":65},{"id":"m3b-q06","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":6,"type":"mcq","promptHtml":"المقصود بأن <strong>الانفعال</strong> في أصله حالة من <strong>«اللاتوازن»</strong> هو:","options":[{"id":"a","originalLabel":"أ","html":"خلل دائم ومستمر في أجهزة الجسم العضوية طوال حياة الفرد"},{"id":"b","originalLabel":"ب","html":"اختلال مؤقت بين الجوانب العضوية والمطالب الفسيولوجية والاجتماعية وبين المنبهات الخارجية عند طروء منبه محزن أو إعاقة دافع في صورة أزمة عابرة لا تدوم طويلاً"},{"id":"c","originalLabel":"ج","html":"غياب الدوافع البيولوجية تماماً عن سلوك الإنسان"},{"id":"d","originalLabel":"د","html":"تطابق الذات مع الخبرة الشخصية بشكل كامل"}],"correctOptionId":"b","explanationHtml":"الأصل أن تتصف حياة الفرد بتوازن، والانفعال في أصله حالة «لاتوازن» عابرة تحدث عند طروء منبه محزن أو إعاقة دافع حائل بين الفرد وغرضه.","globalNumber":66},{"id":"m3b-q07","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":7,"type":"mcq","promptHtml":"من بين الأسباب الخمسة لصعوبة وضع تعريف محدد للانفعال أنه يرتبط بمكونات نوعية فسيولوجية وإدراكية ومعرفية وسلوكية تتفاعل مع بعضها، ولذلك يتم الاستدلال عليه من:","options":[{"id":"a","originalLabel":"أ","html":"الفحوصات الوراثية فقط"},{"id":"b","originalLabel":"ب","html":"سلوك الفرد الظاهر وحديثه عن مشاعره واستبطانه بوصفها خبرة شعورية"},{"id":"c","originalLabel":"ج","html":"قياس مستوى الذكاء الفردي"},{"id":"d","originalLabel":"د","html":"الملاحظة المباشرة لجميع التغيرات الداخلية دفعة واحدة"}],"correctOptionId":"b","explanationHtml":"لأن المكونات النوعية الفسيولوجية والإدراكية والمعرفية والسلوكية تتفاعل مع بعضها، فيصعب ملاحظة التغيرات دفعة واحدة ويُستدل عليها من السلوك الظاهر والاستبطان.","globalNumber":67},{"id":"m3b-q08","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":8,"type":"mcq","promptHtml":"مَن هو العالم الذي عرّف الانفعال بأنه: <em>«حالة جسمية نفسية يصاحبها توتر شديد مع اضطرابات عضوية في أجهزة الإنسان الدموية والتنفسية والعضلية والغدية والهضمية مع كيانه العصبي عموماً، فالانفعال أزمة نفسية طارئة ومفاجئة لم يستطع صاحبها التكيف السريع معها»</em>؟","options":[{"id":"a","originalLabel":"أ","html":"أحمد عبد الخالق (1984)"},{"id":"b","originalLabel":"ب","html":"عبد الحميد الهاشمي (1984)"},{"id":"c","originalLabel":"ج","html":"لندا دافيدوف (1997)"},{"id":"d","originalLabel":"د","html":"ممدوح الكناني (2002)"}],"correctOptionId":"b","explanationHtml":"هذا هو النص الحرفي لتعريف عبد الحميد الهاشمي (1984).","globalNumber":68},{"id":"m3b-q09","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":9,"type":"mcq","promptHtml":"عرّفت <strong>لندا دافيدوف (1997)</strong> انفعال <strong>الغضب <span class=\"ltr\">(Anger)</span></strong> بأنه:","options":[{"id":"a","originalLabel":"أ","html":"تمركز مشاعر الفرد نحو شخص أو شيء معين للتقرب منه"},{"id":"b","originalLabel":"ب","html":"انفعال يتسم بدرجة عالية من نشاط الجهاز العصبي السمبتاوي وشعور قوي من عدم الرضا سببه خطأ وهمي أو حقيقي"},{"id":"c","originalLabel":"ج","html":"نظام إنذار مبكر يحافظ على حياة الكائنات ويمكنها من تجنب الخطر"},{"id":"d","originalLabel":"د","html":"حالة وجدانية معتدلة لا تؤدي إلى أي سلوك عدواني"}],"correctOptionId":"b","explanationHtml":"هذا هو تعريف لندا دافيدوف (1997) لانفعال الغضب.","globalNumber":69},{"id":"m3b-q10","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":10,"type":"mcq","promptHtml":"يتدرج <strong>انفعال الحب <span class=\"ltr\">(Love)</span></strong> لدى الطفل وفق الترتيب التالي:","options":[{"id":"a","originalLabel":"أ","html":"من حب الأقران ← ثم المعلمين ← ثم الأسرة"},{"id":"b","originalLabel":"ب","html":"من حب الأم أولاً ← ثم ذاته ← ثم الأصدقاء"},{"id":"c","originalLabel":"ج","html":"من حب الطفل الرضيع لذاته ← ثم حبه لأمه ← ثم يتدرج ليتعلق بالأب والأشقاء وبقية أفراد الأسرة"},{"id":"d","originalLabel":"د","html":"يبدأ بحب الأب والأشقاء قبل أن يدرك ذاته أو أمه"}],"correctOptionId":"c","explanationHtml":"هذا هو التدرج الطبيعي لانفعال الحب منذ مرحلة الرضاعة.","globalNumber":70},{"id":"m3b-q11","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":11,"type":"mcq","promptHtml":"تنقسم الانفعالات إلى أولية/بسيطة ومعقدة؛ فأيٌّ من المجموعات التالية تمثل <strong>انفعالات معقدة</strong> تنشأ من امتزاج انفعالين أو أكثر؟","options":[{"id":"a","originalLabel":"أ","html":"الخوف، الغضب، الفرح"},{"id":"b","originalLabel":"ب","html":"الحب، الحزن، الخوف"},{"id":"c","originalLabel":"ج","html":"الغيرة، الدهشة، الحياء"},{"id":"d","originalLabel":"د","html":"الغضب، الحزن، الحب"}],"correctOptionId":"c","explanationHtml":"تنشأ الانفعالات المعقدة من امتزاج انفعالين أو أكثر (كالغيرة، الدهشة، الحياء)، بينما الخوف والغضب والحب والحزن والفرح انفعالات أولية/بسيطة.","globalNumber":71},{"id":"m3b-q12","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":12,"type":"mcq","promptHtml":"عند حدوث <strong>انفعال الخوف <span class=\"ltr\">(Fear)</span></strong>، ما الكيفية الفسيولوجية التي تحدث في جسم الإنسان؟","options":[{"id":"a","originalLabel":"أ","html":"يتدفق الدم إلى اليدين للقبض على سلاح أو ضرب عدو"},{"id":"b","originalLabel":"ب","html":"يندفع الدم إلى العضلات الكبيرة (كعضلات الساقين لتسهيل الهرب) ويصبح الوجه أبيض اللون شاحباً لأن الدم هرب منه"},{"id":"c","originalLabel":"ج","html":"يتوقف الجهاز العصبي المستقل عن العمل تماماً"},{"id":"d","originalLabel":"د","html":"ترتفع درجة حرارة الوجه ويحمرّ بشدة نتيجة اندفاع الدم للرأس"}],"correctOptionId":"b","explanationHtml":"هذه هي الاستجابة الفسيولوجية المميزة لانفعال الخوف، بينما تدفق الدم لليدين يحدث في الغضب.","globalNumber":72},{"id":"m3b-q13","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":13,"type":"tf","promptHtml":"السلوك الإنساني ثابت لا يتغير ويحدث في فراغ مستقل عن البيئة، ويقتصر على السلوك الإرادي فقط.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> السلوك ليس ثابتاً بل يتغير ويتحول، ولا يحدث في الفراغ بل ضمن بيئة محددة، ويحدث إما بصورة لاإرادية وآلية أو بصورة إرادية مقصودة.","globalNumber":73},{"id":"m3b-q14","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":14,"type":"tf","promptHtml":"السلوك الفطري هو السلوك الذي يولد به الفرد ويوجد لديه غريزياً دون حاجة لتعلمه (كالرضاعة والبكاء)، ويهدف للحفاظ على الحياة وتتشاطر فيه كافة الكائنات الحية.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"هذا هو تعريف وخصائص السلوك الفطري كما ورد في التصنيف.","globalNumber":74},{"id":"m3b-q15","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":15,"type":"tf","promptHtml":"من خصائص الانفعالات العشر أنه يُستدل على الانفعال مباشرةً وليس عن طريق آثاره الظاهرة.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> وفقاً للخاصية التاسعة، لا يُستدل على الانفعال مباشرةً بل يُستدل عليه بآثاره الظاهرة.","globalNumber":75},{"id":"m3b-q16","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":16,"type":"tf","promptHtml":"عند حدوث الانفعال، يُعطَّل جميع أنواع النشاط الأخرى التي يقوم بها الفرد ويصبح نشاطه كله موجهاً نحو موضوع الانفعال.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"true","explanationHtml":"هذه هي الخاصية العاشرة من خصائص الانفعالات.","globalNumber":76},{"id":"m3b-q17","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":17,"type":"tf","promptHtml":"تُعد «المخاوف غير الحقيقية» (مثل خوف الكبار من الظلام) مخاوف تسبب ضرراً للإنسان إذا تجاهلها كالخوف من الأسلحة الحادة والنار والغرق.","options":[{"id":"true","originalLabel":"صح","html":"صح"},{"id":"false","originalLabel":"خطأ","html":"خطأ"}],"correctOptionId":"false","explanationHtml":"<strong>التصويب:</strong> المخاوف التي تسبب ضرراً للإنسان إذا تجاهلها (كالأسلحة الحادة والنار والغرق) هي <strong>المخاوف الحقيقية</strong>؛ أما <strong>المخاوف غير الحقيقية</strong> (كخوف الكبار من الظلام) فتنشأ عن أسباب غير واضحة ومع ذلك تؤثر فيه وتستمر.","globalNumber":77},{"id":"m3b-q18","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الثاني","originalNumber":18,"type":"essay","promptHtml":"<strong>قارن</strong> باختصار بين <strong>السلوك الإرادي</strong> و<strong>السلوك اللاإرادي (الآلي والمنعكس)</strong> موضحاً <strong>دور الدوافع</strong>، ثم اذكر باقي قائمة <strong>أنواع السلوك الإنساني الـ 11</strong> كاملةً كما وردت في الفصل الثاني.","modelAnswerTitleHtml":"المقارنة ودور الدوافع وقائمة أنواع السلوك الـ 11","modelAnswerCards":[{"titleHtml":"السلوك الإرادي مقابل اللاإرادي ودور الدوافع","bodyHtml":"السلوك اللاإرادي يحدث بصورة آلية (كالتنفس والهضم، أو المنعكس لدرء الخطر كسحب اليد من الحرارة والعطس والسعال)؛ أما السلوك الإرادي فيصدر برغبة الفرد وشعوره الواعي وهو الأغلب لدى الأسوياء، ويُتعلم ويتأثر بالبيئة، ولكل سلوك إرادي دافع وهدف يسعى لتحقيقه. وتكمن الدوافع خلف أي سلوك لخدمة وإشباع حاجات داخلية لدى الفرد، وإذا حدث اضطراب في نمو الطفل تظهر أنماط سلوكية مضطربة."},{"titleHtml":"قائمة أنواع السلوك الإنساني الـ 11 كاملةً","bodyHtml":"(1) السلوك الآلي، (2) السلوك المنعكس، (3) السلوك الإرادي، (4) السلوك الفردي (أبسط صور السلوك وتصرفات الفرد الذاتية)، (5) السلوك الاجتماعي (علاقة الفرد بالجماعة)، (6) السلوك الجماعي، (7) السلوك الفطري، (8) السلوك المكتسب (يتعلمه الفرد بفضل تفوق ذكائه)، (9) السلوك الانفعالي (استجابة لمثير سار أو غير سار مع إدراك وتوتر فسيولوجي)، (10) السلوك المحفز، (11) السلوك المحبط (ناتج عن عوائق متكررة تمنع تحقيق الهدف رغم امتلاك الطاقة والقدرة)."}],"globalNumber":78},{"id":"m3b-q19","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":19,"type":"essay","promptHtml":"اذكر <strong>التعريف الإجرائي الجامع</strong> للانفعال المعتمد في الكتاب، مع ذكر <strong>أسباب صعوبة وضع تعريف محدد للانفعال الخمسة</strong>، والفرق في الصياغة بين تعريف <strong>أحمد عبد الخالق (1984)</strong> وتعريف <strong>ممدوح الكناني (2002)</strong>.","modelAnswerTitleHtml":"التعريف الإجرائي الجامع، أسباب الصعوبة الخمسة، والفرق بين عبد الخالق والكناني","modelAnswerCards":[{"titleHtml":"التعريف الإجرائي الجامع","bodyHtml":"<em>«اضطراب وجداني عنيف يشمل الفرد كله ويؤثر في سلوكه وخبرته الشعورية ووظائفه الفسيولوجية الداخلية، وهو ينشأ في الأصل عن مصدر نفسي، ويُستثار عندما يواجه الفرد ما يؤذيه أو يهدده فيصبح نشاطه كله مركزاً حول هذا المنبه الطارئ»</em>."},{"titleHtml":"أسباب صعوبة تعريف الانفعال الخمسة","bodyHtml":"(1) عدم وجود حد فاصل بين السلوك الانفعالي وغير الانفعالي، (2) عدم وجود تمييز فاصل ودقيق بين انفعال وآخر، (3) تداخل الانفعالات الأساسية بدرجات مختلفة لتكوين أنماط معقدة واختلاط السار بغير السار، (4) الطبيعة العامة للاستجابة الانفعالية التي تشمل الفرد بكليته، (5) ارتباط الانفعالات بمكونات نوعية (فسيولوجية وإدراكية ومعرفية وسلوكية) متفاعلة يصعب ملاحظتها دفعة واحدة."},{"titleHtml":"الفارق بين التعريفين","bodyHtml":"ركّز <strong>أحمد عبد الخالق (1984)</strong> على أنه حالة وجدانية عنيفة تصاحبها اضطرابات فسيولوجية وحشوية وتعبيرات حركية تبدو فجأة كأزمة عابرة لا تدوم طويلاً (مع إشارته لوجود انفعالات معتدلة وحادة)؛ بينما ركّز <strong>ممدوح الكناني (2002)</strong> على أنه حالة تغير يصاحبها اضطراب حاد في السلوك يشمل الفرد كله ويؤثر في سلوكه وخبرته الشعورية ووظائفه الفسيولوجية، وينشأ عن مصدر نفسي (مثل الخوف والغضب الشديدين)."}],"globalNumber":79},{"id":"m3b-q20","modelId":"model-3b","modelTitle":"النموذج الثالث (الجزء ب) — الفصل الثاني والأول","partTitle":"الفصل الثاني والأول: طبيعة السلوك الإنساني والانفعالات","chapter":"الفصل الأول","originalNumber":20,"type":"essay","promptHtml":"<strong>قارن</strong> بين <strong>الخوف العادي</strong> و<strong>الخوف المرضي (الفوبيا)</strong> وعلّل لماذا يُعد الخوف «نظام إنذار مبكر»، ثم اذكر <strong>خصائص الانفعالات العشر</strong> باختصار.","modelAnswerTitleHtml":"الخوف العادي والفوبيا، تعليل نظام الإنذار المبكر، وخصائص الانفعالات الـ 10","modelAnswerCards":[{"titleHtml":"الخوف العادي مقابل الفوبيا","bodyHtml":"الخوف العادي هو رد فعل طبيعي لمواجهة مخاطر حقيقية؛ أما إذا بلغ الخوف حداً يعوق التوافق السوي للفرد فإنه يتحول إلى اضطراب نفسي يُسمى «الفوبيا» (الخوف المرضي)."},{"titleHtml":"التعليل (نظام إنذار مبكر)","bodyHtml":"يُعد الخوف «نظام إنذار مبكر» لأنه رد فعل نفسي وفسيولوجي تنطلق فيه هرمونات مثيرة للجهاز العصبي لمواجهة وضع طارئ، مما يحافظ على حياة الكائنات ويمكنها من تجنب الخطر."},{"titleHtml":"خصائص الانفعالات الـ 10","bodyHtml":"(1) حالة وجدانية تنشأ عن مصدر نفسي، (2) حالة تغيير يصاحبها اضطراب في السلوك، (3) تصاحبها تغيرات فسيولوجية داخلية، (4) تحدث نتيجة إدراك مؤثرات خارجية أو داخلية، (5) حالة معقدة وليست بسيطة، (6) خبرة ذات شعور قوي، (7) تتضمن استجابات شعورية وأفعالاً ظاهرة وباطنية، (8) يلعب الجهاز العصبي المستقل دوراً هاماً فيها، (9) لا يُستدل عليها مباشرة بل بآثارها الظاهرة، (10) تعطل جميع أنواع النشاط الأخرى ويوجه النشاط كله نحو موضوع الانفعال."}],"globalNumber":80}]);
+    const QUESTION_MAP = new Map(QUESTIONS.map((q) => [q.id, q]));
+
+    const DISPLAY_LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const STORAGE_KEY = 'behavioral_disorders_quiz_v1';
+    const SCHEMA_VERSION = 1;
+
+    const SCOPE_OPTIONS = [
+      { id: 'all', label: 'كل البنك (80 سؤالاً)' },
+      { id: 'model-1', label: 'النموذج الأول — الفصل الخامس (20)' },
+      { id: 'model-2', label: 'النموذج الثاني — الفصلان 6 و 7 (20)' },
+      { id: 'model-3a', label: 'النموذج الثالث (أ) — الفصل 4 و 3 (20)' },
+      { id: 'model-3b', label: 'النموذج الثالث (ب) — الفصل 2 و 1 (20)' },
+      { id: 'ch:الفصل الأول', label: 'الفصل الأول فقط (12)' },
+      { id: 'ch:الفصل الثاني', label: 'الفصل الثاني فقط (8)' },
+      { id: 'ch:الفصل الثالث', label: 'الفصل الثالث فقط (6)' },
+      { id: 'ch:الفصل الرابع', label: 'الفصل الرابع فقط (14)' },
+      { id: 'ch:الفصل الخامس', label: 'الفصل الخامس فقط (20)' },
+      { id: 'ch:الفصل السادس', label: 'الفصل السادس فقط (8)' },
+      { id: 'ch:الفصل السابع', label: 'الفصل السابع فقط (11)' }
+    ];
+
+    const TYPE_OPTIONS = [
+      { id: 'all', label: 'كل الأنواع (موضوعي + مقارنات)' },
+      { id: 'objective', label: 'موضوعي فقط (اختيار من متعدد + صح وخطأ)' },
+      { id: 'mcq', label: 'اختيار من متعدد فقط' },
+      { id: 'tf', label: 'صح أو خطأ فقط' },
+      { id: 'essay', label: 'مقارنات وتعليل فقط' }
+    ];
+
+    // =========================================================================
+    // 2. LOCAL STORAGE WITH SAFE IN-MEMORY FALLBACK
+    // =========================================================================
+    let storageAvailable = true;
+    let memoryFallback = null;
+
+    function createDefaultState() {
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        preferences: {
+          examConfig: {
+            countMode: '20',
+            customCount: 15,
+            scope: 'all',
+            typeFilter: 'all',
+            questionOrder: 'random',
+            optionOrder: 'random',
+            timerEnabled: false,
+            timerMinutes: 20
+          },
+          practiceConfig: {
+            countMode: 'all',
+            customCount: 20,
+            scope: 'all',
+            typeFilter: 'all',
+            questionOrder: 'original',
+            optionOrder: 'original'
+          }
+        },
+        activeSession: null,
+        attempts: [],
+        mistakes: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const testKey = '__quiz_storage_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+
+      if (!storageAvailable) {
+        if (!memoryFallback) memoryFallback = createDefaultState();
+        return memoryFallback;
+      }
+
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return createDefaultState();
+        const def = createDefaultState();
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          preferences: {
+            examConfig: Object.assign({}, def.preferences.examConfig, parsed.preferences && parsed.preferences.examConfig),
+            practiceConfig: Object.assign({}, def.preferences.practiceConfig, parsed.preferences && parsed.preferences.practiceConfig)
+          },
+          activeSession: parsed.activeSession || null,
+          attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+          mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {}
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      if (!storageAvailable) {
+        memoryFallback = state;
+        return;
+      }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        storageAvailable = false;
+        memoryFallback = state;
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES: RANDOMIZATION, FORMATTING, FILTERING, SCORING
+    // =========================================================================
+    function fisherYates(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('ar-EG', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return iso || '';
+      }
+    }
+
+    function formatDuration(sec) {
+      if (sec == null || isNaN(sec)) return 'بدون مؤقت';
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      if (mins === 0) return rem + ' ثانية';
+      if (rem === 0) return mins + ' دقيقة';
+      return mins + ' د و ' + rem + ' ث';
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function getTypeLabel(type) {
+      if (type === 'mcq') return 'اختيار من متعدد';
+      if (type === 'tf') return 'صح أو خطأ';
+      return 'مقارنة وتعليل';
+    }
+
+    function filterQuestionPool(scope, typeFilter) {
+      return QUESTIONS.filter((q) => {
+        let okScope = true;
+        if (scope && scope !== 'all') {
+          if (scope.startsWith('ch:')) {
+            const ch = scope.slice(3);
+            okScope = q.chapter === ch;
+          } else {
+            okScope = q.modelId === scope;
+          }
+        }
+        let okType = true;
+        if (typeFilter === 'objective') okType = q.type === 'mcq' || q.type === 'tf';
+        else if (typeFilter && typeFilter !== 'all') okType = q.type === typeFilter;
+        return okScope && okType;
+      });
+    }
+
+    function evaluateAnswer(question, ansObj) {
+      if (!ansObj) {
+        return question.type === 'essay' ? 'unanswered' : 'unanswered';
+      }
+      if (question.type === 'mcq' || question.type === 'tf') {
+        if (!ansObj.selected) return 'unanswered';
+        return ansObj.selected === question.correctOptionId ? 'correct' : 'incorrect';
+      }
+      // Essay question
+      if (ansObj.selfGrade === 'correct') return 'correct';
+      if (ansObj.selfGrade === 'incorrect') return 'incorrect';
+      if (ansObj.essayText && ansObj.essayText.trim().length > 0) return 'pending';
+      return 'unanswered';
+    }
+
+    function computeSummary(questionIds, answers) {
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      let pendingSelfGrade = 0;
+
+      for (const qId of questionIds) {
+        const q = QUESTION_MAP.get(qId);
+        if (!q) continue;
+        const status = evaluateAnswer(q, answers[qId]);
+        if (status === 'correct') correct++;
+        else if (status === 'incorrect') incorrect++;
+        else if (status === 'pending') pendingSelfGrade++;
+        else unanswered++;
+      }
+
+      const total = questionIds.length;
+      const gradedBase = Math.max(1, total - pendingSelfGrade);
+      const scorePercent = total === 0 ? 0 : Math.round((correct / gradedBase) * 100);
+      return { total, correct, incorrect, unanswered, pendingSelfGrade, scorePercent };
+    }
+
+    function recordMistake(questionId) {
+      const now = new Date().toISOString();
+      const prev = state.mistakes[questionId];
+      if (prev) {
+        prev.status = 'unresolved';
+        prev.wrongCount = (prev.wrongCount || 1) + 1;
+        prev.lastWrongAt = now;
+      } else {
+        state.mistakes[questionId] = {
+          questionId,
+          status: 'unresolved',
+          wrongCount: 1,
+          correctAfterWrongCount: 0,
+          firstWrongAt: now,
+          lastWrongAt: now,
+          lastCorrectAt: null
+        };
+      }
+    }
+
+    function recordCorrectForMistake(questionId) {
+      const prev = state.mistakes[questionId];
+      if (!prev) return;
+      prev.status = 'resolved';
+      prev.correctAfterWrongCount = (prev.correctAfterWrongCount || 0) + 1;
+      prev.lastCorrectAt = new Date().toISOString();
+    }
+
+    function getMistakeStats() {
+      const all = Object.values(state.mistakes);
+      const unresolved = all.filter((m) => m.status === 'unresolved');
+      const resolved = all.filter((m) => m.status === 'resolved');
+      const repeated = all.filter((m) => m.wrongCount >= 2);
+      return { all, unresolved, resolved, repeated };
+    }
+
+    function getAttemptStats() {
+      const list = state.attempts;
+      if (list.length === 0) {
+        return { count: 0, best: null, average: null, latest: null };
+      }
+      let best = 0;
+      let sum = 0;
+      for (const a of list) {
+        const pct = a.summary ? a.summary.scorePercent : 0;
+        if (pct > best) best = pct;
+        sum += pct;
+      }
+      return {
+        count: list.length,
+        best,
+        average: Math.round(sum / list.length),
+        latest: list[0]
+      };
+    }
+
+    // =========================================================================
+    // 4. VIEW STATE, ROUTER & TIMER MANAGEMENT
+    // =========================================================================
+    let currentView = 'home'; // home | exam-setup | practice-setup | session | results | mistakes | progress
+    let viewingAttemptId = null;
+    let resultsFilter = 'all';
+    let mistakesFilter = 'unresolved';
+    let expandedMistakes = new Set();
+    let mobileNavOpen = false;
+    let timerIntervalId = null;
+    let toastTimeoutId = null;
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = '<div class="toast" role="status">' + escapeHtml(msg) + '</div>';
+      clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        root.innerHTML = '';
+      }, 3000);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openConfirmModal(opts) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML =
+        '<div class="modal-backdrop" id="modal-backdrop">' +
+          '<div class="modal-card" role="dialog" aria-modal="true">' +
+            '<h3>' + escapeHtml(opts.title) + '</h3>' +
+            '<p>' + opts.bodyHtml + '</p>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary" id="modal-cancel">' + escapeHtml(opts.cancelText || 'رجوع') + '</button>' +
+              '<button type="button" class="btn ' + (opts.confirmClass || 'btn-primary') + '" id="modal-confirm">' + escapeHtml(opts.confirmText || 'تأكيد') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('modal-cancel').onclick = closeModal;
+      document.getElementById('modal-backdrop').onclick = (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      };
+      document.getElementById('modal-confirm').onclick = () => {
+        closeModal();
+        if (opts.onConfirm) opts.onConfirm();
+      };
+    }
+
+    function stopTimer() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    function startTimerLoop() {
+      stopTimer();
+      const s = state.activeSession;
+      if (!s || s.mode !== 'exam' || !s.timerEnabled || !s.endTimestamp) return;
+
+      const tick = () => {
+        const sess = state.activeSession;
+        if (!sess || sess.mode !== 'exam' || !sess.timerEnabled) {
+          stopTimer();
+          return;
+        }
+        const remSec = Math.ceil((sess.endTimestamp - Date.now()) / 1000);
+        const el = document.getElementById('exam-timer-display');
+        if (el) {
+          el.textContent = formatClock(Math.max(0, remSec));
+          const totalSec = sess.timerMinutes * 60;
+          el.classList.remove('warn', 'urgent');
+          if (remSec <= 60) el.classList.add('urgent');
+          else if (remSec <= totalSec * 0.2) el.classList.add('warn');
+        }
+        if (remSec <= 0) {
+          stopTimer();
+          finalizeExam(true);
+        }
+      };
+
+      tick();
+      timerIntervalId = setInterval(tick, 500);
+    }
+
+    function updateNavBadges() {
+      const count = getMistakeStats().unresolved.length;
+      const d = document.getElementById('nav-mistakes-badge-desktop');
+      const m = document.getElementById('nav-mistakes-badge-mobile');
+      [d, m].forEach((el) => {
+        if (!el) return;
+        el.textContent = String(count);
+        el.classList.toggle('hidden', count === 0);
+      });
+
+      const navGroup =
+        currentView === 'home' || currentView === 'exam-setup' || (currentView === 'session' && state.activeSession && state.activeSession.mode === 'exam')
+          ? 'home'
+          : currentView === 'practice-setup' || (currentView === 'session' && state.activeSession && state.activeSession.mode === 'practice')
+            ? 'practice-setup'
+            : currentView === 'mistakes'
+              ? 'mistakes'
+              : 'progress';
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        if (btn.classList.contains('brand')) return;
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === navGroup);
+      });
+
+      document.body.classList.toggle('in-session', currentView === 'session');
+    }
+
+    function navigate(view, opts) {
+      // Guard if leaving an active exam
+      if (currentView === 'session' && state.activeSession && state.activeSession.mode === 'exam' && view !== 'session' && !(opts && opts.force)) {
+        openConfirmModal({
+          title: 'عاوز تسيب الامتحان مؤقتاً؟',
+          bodyHtml: 'إجاباتك محفوظة لحد دلوقتي، وتقدر ترجع تكمل الامتحان من الشاشة الرئيسية (خلي بالك المؤقت هيفضل شغال لو مفعّله).',
+          cancelText: 'خلّيني في الامتحان',
+          confirmText: 'أيوه، اطلع بره',
+          onConfirm: () => navigate(view, Object.assign({}, opts, { force: true }))
+        });
+        return;
+      }
+
+      if (view !== 'session') stopTimer();
+      currentView = view;
+      if (opts && opts.attemptId) viewingAttemptId = opts.attemptId;
+      if (opts && opts.resultsFilter) resultsFilter = opts.resultsFilter;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // 5. SESSION CREATION & SUBMISSION
+    // =========================================================================
+    function startSession(mode, config, customIds, isRetry) {
+      let pool = customIds
+        ? customIds.map((id) => QUESTION_MAP.get(id)).filter(Boolean)
+        : filterQuestionPool(config.scope, config.typeFilter);
+
+      if (pool.length === 0) {
+        showToast('مفيش أسئلة متاحة بالفلتر ده، جرّب تغيّر الاختيارات.');
+        return;
+      }
+
+      let selected = config.questionOrder === 'random' ? fisherYates(pool) : pool.slice();
+      let targetCount = selected.length;
+      if (!customIds) {
+        if (config.countMode === 'custom') {
+          targetCount = Math.max(1, Math.min(selected.length, parseInt(config.customCount, 10) || 10));
+        } else if (config.countMode !== 'all') {
+          targetCount = Math.min(selected.length, parseInt(config.countMode, 10) || selected.length);
+        }
+      } else if (config.retryLimit && config.retryLimit < selected.length) {
+        targetCount = Math.max(1, config.retryLimit);
+      }
+      selected = selected.slice(0, targetCount);
+
+      const optionOrderMap = {};
+      for (const q of selected) {
+        if (q.type === 'mcq') {
+          const ids = q.options.map((o) => o.id);
+          optionOrderMap[q.id] = config.optionOrder === 'random' ? fisherYates(ids) : ids;
+        } else if (q.type === 'tf') {
+          optionOrderMap[q.id] = ['true', 'false'];
+        }
+      }
+
+      const now = Date.now();
+      const timerEnabled = mode === 'exam' && Boolean(config.timerEnabled);
+      const timerMinutes = Math.max(1, Math.min(240, parseInt(config.timerMinutes, 10) || selected.length));
+
+      state.activeSession = {
+        id: 'sess_' + now,
+        mode,
+        isRetry: Boolean(isRetry),
+        config: Object.assign({}, config, { actualCount: selected.length, timerEnabled, timerMinutes }),
+        questionIds: selected.map((q) => q.id),
+        optionOrderMap,
+        currentIndex: 0,
+        answers: {},
+        checked: {},
+        flagged: {},
+        startedAt: now,
+        timerEnabled,
+        timerMinutes,
+        endTimestamp: timerEnabled ? now + timerMinutes * 60 * 1000 : null
+      };
+
+      saveState();
+      mobileNavOpen = false;
+      navigate('session', { force: true });
+    }
+
+    function finalizeExam(autoSubmitted) {
+      const s = state.activeSession;
+      if (!s || s.mode !== 'exam') return;
+      stopTimer();
+
+      const durationSeconds = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+      const summary = computeSummary(s.questionIds, s.answers);
+
+      // Update Mistake Notebook
+      for (const qId of s.questionIds) {
+        const q = QUESTION_MAP.get(qId);
+        if (!q) continue;
+        const status = evaluateAnswer(q, s.answers[qId]);
+        if (status === 'incorrect') {
+          recordMistake(qId);
+        } else if (status === 'correct') {
+          recordCorrectForMistake(qId);
+        }
+      }
+
+      const attempt = {
+        id: 'att_' + Date.now(),
+        createdAt: new Date().toISOString(),
+        mode: 'exam',
+        isRetry: Boolean(s.isRetry),
+        autoSubmitted: Boolean(autoSubmitted),
+        config: s.config,
+        questionIds: s.questionIds,
+        optionOrderMap: s.optionOrderMap,
+        answers: s.answers,
+        summary,
+        durationSeconds
+      };
+
+      state.attempts.unshift(attempt);
+      state.activeSession = null;
+      saveState();
+
+      if (autoSubmitted) {
+        showToast('الوقت خلص! تم تسليم إجاباتك تلقائياً.');
+      } else {
+        showToast('تم تسليم الامتحان وحفظ النتيجة!');
+      }
+
+      resultsFilter = 'all';
+      navigate('results', { force: true, attemptId: attempt.id });
+    }
+
+    function confirmSubmitExam() {
+      const s = state.activeSession;
+      if (!s) return;
+      let unansweredCount = 0;
+      for (const qId of s.questionIds) {
+        const q = QUESTION_MAP.get(qId);
+        const a = s.answers[qId];
+        if (q.type === 'essay') {
+          if (!a || !a.essayText || !a.essayText.trim()) unansweredCount++;
+        } else if (!a || !a.selected) {
+          unansweredCount++;
+        }
+      }
+
+      if (unansweredCount > 0) {
+        openConfirmModal({
+          title: 'تأكيد تسليم الامتحان',
+          bodyHtml: 'خلي بالك! لسه فيه <strong>' + unansweredCount + '</strong> سؤال ما جاوبتش عليهم. متأكد إنك عاوز تسلّم الامتحان دلوقتي؟',
+          cancelText: 'ارجع كمّل',
+          confirmText: 'أيوه، سلّم الامتحان',
+          confirmClass: 'btn-primary',
+          onConfirm: () => finalizeExam(false)
+        });
+      } else {
+        openConfirmModal({
+          title: 'جاهز تسلّم الامتحان؟',
+          bodyHtml: 'إنت جاوبت على كل الأسئلة (' + s.questionIds.length + ' سؤال). اضغط تأكيد عشان تشوف نتيجتك والمراجعة التفصيلية.',
+          cancelText: 'مراجعة سريعة',
+          confirmText: 'سلّم وشوف النتيجة',
+          confirmClass: 'btn-primary',
+          onConfirm: () => finalizeExam(false)
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERERS
+    // =========================================================================
+    function renderStorageNotice() {
+      if (storageAvailable) return '';
+      return (
+        '<div class="notice-bar">' +
+          '<span><strong>ملحوظة:</strong> المتصفح الحالي مش سامح بحفظ البيانات محلياً على الملف. عشان تحفظ محاولاتك وأخطاءك، افتح الملف في متصفح عادي (زي كروم أو سفاري) أو استخدم زر النسخة الاحتياطية.</span>' +
+        '</div>'
+      );
+    }
+
+    function renderHome() {
+      const aStats = getAttemptStats();
+      const mStats = getMistakeStats();
+      const active = state.activeSession;
+
+      let resumeHtml = '';
+      if (active) {
+        const isExam = active.mode === 'exam';
+        resumeHtml =
+          '<div class="notice-bar" style="background: var(--info-bg); border-color: var(--info-border); border-right-color: var(--info); color: var(--info);">' +
+            '<span>عندك <strong>' + (isExam ? 'امتحان شغال' : 'جلسة تدريب مفتوحة') + '</strong> (' + active.questionIds.length + ' سؤال — واقف عند سؤال ' + (active.currentIndex + 1) + ').</span>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-resume-session">كمّل من مكان ما وقفت</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-discard-session">إلغاء الجلسة</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      const heroHtml =
+        '<section class="hero">' +
+          '<span class="hero-pill">بنك الأسئلة الكامل • 80 سؤالاً من 7 فصول</span>' +
+          '<h1>أهلاً بيك! جاهز تختبر نفسك في الاضطرابات السلوكية؟</h1>' +
+          '<p>تطبيق خفيف بيشتغل على جهازك بدون نت. اختبر نفسك في جو امتحان حقيقي، أو اتدرّب براحتك مع التفسير الرسمي لكل سؤال، وراجع أخطاءك لحد ما تتقن المنهج كله.</p>' +
+          '<div class="hero-actions">' +
+            '<button type="button" class="btn btn-hero-light" id="home-start-exam">ابدأ امتحان جديد</button>' +
+            '<button type="button" class="btn btn-hero-ghost" id="home-start-practice">ابدأ وضع التدريب</button>' +
+          '</div>' +
+        '</section>';
+
+      const statsHtml =
+        '<section class="stats-grid">' +
+          '<div class="stat-tile">' +
+            '<div class="stat-label">إجمالي بنك الأسئلة</div>' +
+            '<div class="stat-value primary">80</div>' +
+          '</div>' +
+          '<div class="stat-tile">' +
+            '<div class="stat-label">امتحانات خلّصتها</div>' +
+            '<div class="stat-value">' + aStats.count + '</div>' +
+          '</div>' +
+          '<div class="stat-tile">' +
+            '<div class="stat-label">أعلى درجة</div>' +
+            '<div class="stat-value success">' + (aStats.best !== null ? aStats.best + '%' : '—') + '</div>' +
+          '</div>' +
+          '<div class="stat-tile">' +
+            '<div class="stat-label">أخطاء محتاجة مراجعة</div>' +
+            '<div class="stat-value ' + (mStats.unresolved.length > 0 ? 'danger' : 'success') + '">' + mStats.unresolved.length + '</div>' +
+          '</div>' +
+        '</section>';
+
+      const quickCardsHtml =
+        '<section class="quick-grid">' +
+          '<div class="action-card">' +
+            '<div>' +
+              '<h3>اختبر نفسك (وضع الامتحان)</h3>' +
+              '<p>محاكاة امتحان حقيقي: سؤال بسؤال، بدون كشف إجابات أثناء الحل، ومؤقت اختياري مع تقرير نتيجة مفصّل في الآخر.</p>' +
+            '</div>' +
+            '<div><button type="button" class="btn btn-primary btn-sm" id="card-go-exam">جهّز الامتحان</button></div>' +
+          '</div>' +
+          '<div class="action-card">' +
+            '<div>' +
+              '<h3>اتدرّب على الأسئلة (وضع المذاكرة)</h3>' +
+              '<p>اتنقل بحرية بين الأسئلة، اضغط «تأكد من إجابتك» وقت ما تحب عشان تشوف الإجابة الصحيحة والتفسير الرسمي فوراً.</p>' +
+            '</div>' +
+            '<div><button type="button" class="btn btn-secondary btn-sm" id="card-go-practice">افتح وضع التدريب</button></div>' +
+          '</div>' +
+          '<div class="action-card">' +
+            '<div>' +
+              '<h3>كراسة الأخطاء <span class="badge ' + (mStats.unresolved.length ? 'badge-danger' : 'badge-success') + '">' + mStats.unresolved.length + ' مفتوح</span></h3>' +
+              '<p>أي سؤال بتغلط فيه بيتسجل هنا تلقائي عشان تراجعه وتعيد الامتحان فيه لحد ما تثبّت الإجابة الصح.</p>' +
+            '</div>' +
+            '<div><button type="button" class="btn btn-secondary btn-sm" id="card-go-mistakes">افتح كراسة الأخطاء</button></div>' +
+          '</div>' +
+          '<div class="action-card">' +
+            '<div>' +
+              '<h3>محاولاتك السابقة وتطور مستواك</h3>' +
+              '<p>' + (aStats.count > 0 ? ('متوسط درجاتك حالياً ' + aStats.average + '% عبر ' + aStats.count + ' محاولة. افتح أي محاولة وراجع إجاباتك.') : 'لسه ما بدأتش أي امتحان.. أول ما تخلص امتحانك هتلاقي تحليلك وتطورك هنا.') + '</p>' +
+            '</div>' +
+            '<div><button type="button" class="btn btn-secondary btn-sm" id="card-go-progress">تابع مستواك</button></div>' +
+          '</div>' +
+        '</section>';
+
+      const breakdownHtml =
+        '<section class="card">' +
+          '<div class="section-head" style="margin-bottom:10px;">' +
+            '<h2 style="font-size:16.5px;">محتوى بنك الأسئلة</h2>' +
+            '<span class="badge badge-info">مطابق حرفياً لملفات النماذج الثلاثة</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<span class="badge badge-primary">48 اختيار من متعدد</span>' +
+            '<span class="badge badge-primary">20 صح أو خطأ مع التصويب</span>' +
+            '<span class="badge badge-primary">12 مقارنة وتعليل قصير</span>' +
+            '<span class="badge badge-muted">يغطي الفصول من الأول للسابع</span>' +
+          '</div>' +
+        '</section>';
+
+      return renderStorageNotice() + resumeHtml + heroHtml + statsHtml + quickCardsHtml + breakdownHtml;
+    }
+
+    function renderSetup(mode) {
+      const isExam = mode === 'exam';
+      const cfg = isExam ? state.preferences.examConfig : state.preferences.practiceConfig;
+      const pool = filterQuestionPool(cfg.scope, cfg.typeFilter);
+      const maxAvailable = pool.length;
+
+      const countChoices = [
+        { id: '10', label: '10 أسئلة' },
+        { id: '20', label: '20 سؤالاً' },
+        { id: '40', label: '40 سؤالاً' },
+        { id: 'all', label: 'الكل (' + maxAvailable + ')' },
+        { id: 'custom', label: 'عدد مخصص' }
+      ];
+
+      let effectiveCount = maxAvailable;
+      if (cfg.countMode === 'custom') effectiveCount = Math.max(1, Math.min(maxAvailable, parseInt(cfg.customCount, 10) || 10));
+      else if (cfg.countMode !== 'all') effectiveCount = Math.min(maxAvailable, parseInt(cfg.countMode, 10) || maxAvailable);
+
+      return (
+        '<div class="narrow">' +
+          renderStorageNotice() +
+          '<div class="card">' +
+            '<div class="section-head">' +
+              '<div>' +
+                '<h2>' + (isExam ? 'جهّز امتحانك' : 'جهّز جلسة التدريب') + '</h2>' +
+                '<div class="config-hint">' + (isExam ? 'اختار عدد الأسئلة والترتيب والمؤقت، وابدأ الاختبار فوراً.' : 'اتدرّب براحتك مع إمكانية التأكد من إجابتك ورؤية التفسير الرسمي لكل سؤال.') + '</div>' +
+              '</div>' +
+              '<span class="badge badge-info">متاح: ' + maxAvailable + ' سؤال</span>' +
+            '</div>' +
+
+            '<div class="form-row-2 config-group">' +
+              '<div>' +
+                '<label class="config-label" for="cfg-scope">نطاق الفصول / النماذج</label>' +
+                '<select id="cfg-scope" class="select-field">' +
+                  SCOPE_OPTIONS.map((o) => '<option value="' + o.id + '"' + (cfg.scope === o.id ? ' selected' : '') + '>' + o.label + '</option>').join('') +
+                '</select>' +
+              '</div>' +
+              '<div>' +
+                '<label class="config-label" for="cfg-type">نوع الأسئلة</label>' +
+                '<select id="cfg-type" class="select-field">' +
+                  TYPE_OPTIONS.map((o) => '<option value="' + o.id + '"' + (cfg.typeFilter === o.id ? ' selected' : '') + '>' + o.label + '</option>').join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="config-group">' +
+              '<span class="config-label">عدد الأسئلة</span>' +
+              '<div class="choice-pills">' +
+                countChoices.map((c) => '<button type="button" class="pill-btn' + (cfg.countMode === c.id ? ' selected' : '') + '" data-cfg-count="' + c.id + '">' + c.label + '</button>').join('') +
+              '</div>' +
+              (cfg.countMode === 'custom'
+                ? '<div style="margin-top:10px;max-width:220px;">' +
+                    '<input type="number" id="cfg-custom-count" class="input-field" min="1" max="' + Math.max(1, maxAvailable) + '" value="' + (cfg.customCount || 15) + '" placeholder="اكتب العدد">' +
+                  '</div>'
+                : '') +
+            '</div>' +
+
+            '<div class="form-row-2 config-group">' +
+              '<div>' +
+                '<span class="config-label">ترتيب الأسئلة</span>' +
+                '<div class="choice-pills">' +
+                  '<button type="button" class="pill-btn' + (cfg.questionOrder === 'random' ? ' selected' : '') + '" data-cfg-qorder="random">ترتيب عشوائي</button>' +
+                  '<button type="button" class="pill-btn' + (cfg.questionOrder === 'original' ? ' selected' : '') + '" data-cfg-qorder="original">الترتيب الأصلي</button>' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<span class="config-label">ترتيب الاختيارات</span>' +
+                '<div class="choice-pills">' +
+                  '<button type="button" class="pill-btn' + (cfg.optionOrder === 'random' ? ' selected' : '') + '" data-cfg-oorder="random">اختيارات عشوائية</button>' +
+                  '<button type="button" class="pill-btn' + (cfg.optionOrder === 'original' ? ' selected' : '') + '" data-cfg-oorder="original">الترتيب الأصلي</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            (isExam
+              ? '<div class="config-group">' +
+                  '<div class="toggle-row">' +
+                    '<div>' +
+                      '<div style="font-weight:700;">تفعيل مؤقت للامتحان (اختياري)</div>' +
+                      '<div class="config-hint" style="margin:0;">لو فعّلته، هيظهر عد تنازلي والامتحان هيتسلّم تلقائياً لما الوقت يخلص.</div>' +
+                    '</div>' +
+                    '<label class="switch">' +
+                      '<input type="checkbox" id="cfg-timer-toggle"' + (cfg.timerEnabled ? ' checked' : '') + '>' +
+                      '<span class="slider"></span>' +
+                    '</label>' +
+                  '</div>' +
+                  (cfg.timerEnabled
+                    ? '<div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                        '<label for="cfg-timer-minutes" style="font-weight:700;font-size:14.5px;">مدة الامتحان (بالدقائق):</label>' +
+                        '<input type="number" id="cfg-timer-minutes" class="input-field" style="width:110px;" min="1" max="240" value="' + (cfg.timerMinutes || Math.max(5, effectiveCount)) + '">' +
+                        '<span class="config-hint" style="margin:0;">مقترح: ' + Math.max(5, effectiveCount) + ' دقيقة</span>' +
+                      '</div>'
+                    : '') +
+                '</div>'
+              : '') +
+
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">' +
+              '<button type="button" class="btn btn-secondary" data-nav="home">رجوع للرئيسية</button>' +
+              '<button type="button" class="btn btn-primary" id="btn-launch-session"' + (maxAvailable === 0 ? ' disabled' : '') + '>' +
+                (isExam ? 'ابدأ الامتحان (' + effectiveCount + ' سؤال)' : 'ابدأ التدريب (' + effectiveCount + ' سؤال)') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderModelAnswerCards(q) {
+      const cards = q.modelAnswerCards || [];
+      const gridClass = cards.length === 3 ? 'model-cards-grid single-col' : 'model-cards-grid';
+      return (
+        '<div class="' + gridClass + '">' +
+          cards.map((c) =>
+            '<div class="model-inner-card">' +
+              '<h4>' + c.titleHtml + '</h4>' +
+              '<p>' + c.bodyHtml + '</p>' +
+            '</div>'
+          ).join('') +
+        '</div>'
+      );
+    }
+
+    function renderSession() {
+      const s = state.activeSession;
+      if (!s || !s.questionIds.length) {
+        navigate('home', { force: true });
+        return '';
+      }
+
+      const isExam = s.mode === 'exam';
+      const qId = s.questionIds[s.currentIndex];
+      const q = QUESTION_MAP.get(qId);
+      const ans = s.answers[qId] || {};
+      const isChecked = !isExam && Boolean(s.checked[qId]);
+      const isFlagged = Boolean(s.flagged[qId]);
+
+      let answeredCount = 0;
+      for (const id of s.questionIds) {
+        const qq = QUESTION_MAP.get(id);
+        const aa = s.answers[id];
+        if (qq.type === 'essay') {
+          if (aa && ((aa.essayText && aa.essayText.trim()) || aa.selfGrade)) answeredCount++;
+        } else if (aa && aa.selected) {
+          answeredCount++;
+        }
+      }
+
+      const pct = Math.round(((s.currentIndex + 1) / s.questionIds.length) * 100);
+      const remSec = s.timerEnabled && s.endTimestamp ? Math.max(0, Math.ceil((s.endTimestamp - Date.now()) / 1000)) : null;
+
+      // Build options UI
+      let bodyHtml = '';
+      if (q.type === 'mcq') {
+        const order = s.optionOrderMap[qId] || q.options.map((o) => o.id);
+        bodyHtml =
+          '<div class="options-stack">' +
+            order.map((optId, idx) => {
+              const opt = q.options.find((o) => o.id === optId);
+              const isSelected = ans.selected === optId;
+              let cls = 'option-btn';
+              if (isChecked) {
+                // Practice mode AFTER user clicked "Check Answer"
+                if (optId === q.correctOptionId) cls += ' correct';
+                else if (isSelected) cls += ' incorrect';
+              } else if (isSelected) {
+                cls += ' selected';
+              }
+              return (
+                '<button type="button" class="' + cls + '" data-select-opt="' + optId + '"' + (isChecked ? ' disabled' : '') + '>' +
+                  '<span class="opt-key">' + DISPLAY_LETTERS[idx] + '</span>' +
+                  '<span>' + opt.html + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>';
+      } else if (q.type === 'tf') {
+        const tfChoices = [
+          { id: 'true', label: 'صح' },
+          { id: 'false', label: 'خطأ' }
+        ];
+        bodyHtml =
+          '<div class="tf-options">' +
+            tfChoices.map((opt) => {
+              const isSelected = ans.selected === opt.id;
+              let cls = 'option-btn';
+              if (isChecked) {
+                if (opt.id === q.correctOptionId) cls += ' correct';
+                else if (isSelected) cls += ' incorrect';
+              } else if (isSelected) {
+                cls += ' selected';
+              }
+              return (
+                '<button type="button" class="' + cls + '" data-select-opt="' + opt.id + '"' + (isChecked ? ' disabled' : '') + '>' +
+                  '<span>' + opt.label + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>';
+      } else {
+        // Essay / Comparison
+        bodyHtml =
+          '<div>' +
+            '<label class="config-label" for="essay-input" style="font-size:14px;">اكتب إجابتك هنا (اختياري) أو راجعها في دماغك:</label>' +
+            '<textarea id="essay-input" class="textarea-field" placeholder="اكتب أهم نقاط المقارنة أو التعليل باختصار..."' + (isChecked ? ' disabled' : '') + '>' + escapeHtml(ans.essayText || '') + '</textarea>' +
+            (isExam ? '<div class="config-hint">في أسئلة المقارنة والتعليل، هتشوف الإجابة النموذجية الكاملة بعد تسليم الامتحان وتقيّم إجابتك بضغطة زر.</div>' : '') +
+          '</div>';
+      }
+
+      // Practice Mode feedback ONLY after checking
+      let feedbackHtml = '';
+      if (!isExam && isChecked) {
+        if (q.type === 'mcq' || q.type === 'tf') {
+          const isRight = ans.selected === q.correctOptionId;
+          const correctOpt = q.options.find((o) => o.id === q.correctOptionId);
+          feedbackHtml =
+            '<div class="feedback-box ' + (isRight ? 'correct' : 'incorrect') + '">' +
+              '<div class="feedback-title">' + (isRight ? 'برافو عليك! إجابة صح' : 'إجابة غلط — الإجابة الصح هي: ' + correctOpt.html) + '</div>' +
+              (q.explanationHtml ? '<div class="feedback-body">' + q.explanationHtml + '</div>' : '') +
+            '</div>';
+        } else {
+          feedbackHtml =
+            '<div class="feedback-box neutral">' +
+              '<div class="feedback-title">الإجابة النموذجية من المصدر: ' + (q.modelAnswerTitleHtml || '') + '</div>' +
+              renderModelAnswerCards(q) +
+              '<div class="self-grade-bar">' +
+                '<span style="font-weight:700;font-size:14px;">قيّم إجابتك عشان نحدّث كراسة الأخطاء:</span>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-sm ' + (ans.selfGrade === 'correct' ? 'btn-success' : 'btn-secondary') + '" data-self-grade="correct">إجابتي صح</button>' +
+                  '<button type="button" class="btn btn-sm ' + (ans.selfGrade === 'incorrect' ? 'btn-danger' : 'btn-danger-soft') + '" data-self-grade="incorrect">غلط أو ناقصة (سجّلها في الأخطاء)</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      // Question Navigator dots
+      const dotsHtml = s.questionIds.map((id, idx) => {
+        const qq = QUESTION_MAP.get(id);
+        const aa = s.answers[id];
+        let cls = 'q-dot';
+        if (idx === s.currentIndex) cls += ' current';
+        else if (!isExam && s.checked[id]) {
+          const st = evaluateAnswer(qq, aa);
+          if (st === 'correct') cls += ' correct';
+          else if (st === 'incorrect') cls += ' incorrect';
+          else cls += ' answered';
+        } else if (aa && (aa.selected || (aa.essayText && aa.essayText.trim()) || aa.selfGrade)) {
+          cls += ' answered';
+        }
+        if (s.flagged[id]) cls += ' flagged';
+        return '<button type="button" class="' + cls + '" data-jump-idx="' + idx + '" aria-label="سؤال ' + (idx + 1) + '">' + (idx + 1) + '</button>';
+      }).join('');
+
+      const canCheckPractice = !isExam && !isChecked && (q.type === 'essay' || Boolean(ans.selected));
+
+      return (
+        '<div class="session-bar">' +
+          '<div class="session-bar-top">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="badge ' + (isExam ? 'badge-primary' : 'badge-info') + '">' + (isExam ? (s.isRetry ? 'إعادة الأخطاء' : 'وضع الامتحان') : 'وضع التدريب') + '</span>' +
+              '<strong style="font-size:15px;">السؤال ' + (s.currentIndex + 1) + ' من ' + s.questionIds.length + '</strong>' +
+              '<span style="font-size:13.5px;color:var(--text-muted);">• جاوبت على ' + answeredCount + '</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              (s.timerEnabled ? '<span class="timer-box" id="exam-timer-display">' + formatClock(remSec) + '</span>' : '') +
+              (isExam
+                ? '<button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam-top">سلّم الامتحان</button>'
+                : '<button type="button" class="btn btn-secondary btn-sm" id="btn-end-practice">إنهاء التدريب</button>') +
+            '</div>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '</div>' +
+
+        '<div class="session-layout">' +
+          '<article class="q-stage">' +
+            '<div class="q-meta">' +
+              '<div class="q-meta-tags">' +
+                '<span class="badge badge-info">' + escapeHtml(q.chapter) + '</span>' +
+                '<span class="badge badge-muted">' + getTypeLabel(q.type) + '</span>' +
+                '<span class="badge badge-muted">سؤال ' + q.originalNumber + ' في النموذج</span>' +
+              '</div>' +
+              '<button type="button" class="flag-btn' + (isFlagged ? ' flagged' : '') + '" id="btn-toggle-flag">' +
+                (isFlagged ? '★ مُعلَّم للمراجعة' : '☆ علّم للمراجعة') +
+              '</button>' +
+            '</div>' +
+
+            '<p class="q-prompt">' + q.promptHtml + '</p>' +
+            bodyHtml +
+            feedbackHtml +
+
+            '<div class="q-controls">' +
+              '<div class="q-controls-group">' +
+                '<button type="button" class="btn btn-secondary" id="btn-prev-q"' + (s.currentIndex === 0 ? ' disabled' : '') + '>السابق</button>' +
+                (s.currentIndex < s.questionIds.length - 1
+                  ? '<button type="button" class="btn btn-primary" id="btn-next-q">التالي</button>'
+                  : (isExam
+                      ? '<button type="button" class="btn btn-primary" id="btn-submit-exam-bottom">سلّم الامتحان</button>'
+                      : '<button type="button" class="btn btn-secondary" id="btn-end-practice-bottom">إنهاء الجلسة</button>')) +
+              '</div>' +
+              '<div class="q-controls-group">' +
+                (!isExam && !isChecked
+                  ? '<button type="button" class="btn btn-outline" id="btn-check-answer"' + (canCheckPractice ? '' : ' disabled') + '>تأكد من إجابتك</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+          '</article>' +
+
+          '<aside class="nav-panel' + (mobileNavOpen ? '' : ' mobile-collapsed') + '">' +
+            '<h3>' +
+              '<span>خريطة الأسئلة</span>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-mob-nav" style="min-height:30px;padding:3px 9px;font-size:12px;">' + (mobileNavOpen ? 'إخفاء' : 'إظهار') + '</button>' +
+            '</h3>' +
+            '<div class="q-dots-grid">' + dotsHtml + '</div>' +
+            '<div class="nav-legend">' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:var(--primary);border-color:var(--primary);"></span>الحالي</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:var(--primary-soft);border-color:var(--primary);"></span>محلول</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:var(--surface-elevated);"></span>لسه</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#D98A1A;border-color:#D98A1A;border-radius:50%;"></span>للمراجعة</span>' +
+            '</div>' +
+          '</aside>' +
+        '</div>'
+      );
+    }
+
+    function renderProgressionChart(attempts) {
+      const chronological = attempts.slice(0, 12).reverse();
+      if (chronological.length < 2) {
+        return '<div class="config-hint">هيظهر رسم بياني لتطور درجاتك أول ما تخلص محاولتين أو أكتر.</div>';
+      }
+      const w = 640;
+      const h = 175;
+      const padL = 38;
+      const padR = 20;
+      const padT = 18;
+      const padB = 30;
+      const innerW = w - padL - padR;
+      const innerH = h - padT - padB;
+
+      const pts = chronological.map((a, idx) => {
+        const x = padL + (innerW * idx) / (chronological.length - 1);
+        const pct = a.summary ? a.summary.scorePercent : 0;
+        const y = padT + innerH - (pct / 100) * innerH;
+        return { x, y, pct, label: '#' + (idx + 1) };
+      });
+
+      const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      const areaPath = linePath + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + (padT + innerH) + ' L' + pts[0].x.toFixed(1) + ',' + (padT + innerH) + ' Z';
+
+      const gridLines = [0, 50, 100].map((v) => {
+        const y = padT + innerH - (v / 100) * innerH;
+        return (
+          '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="#BACCC2" stroke-dasharray="4 4" />' +
+          '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#425B53">' + v + '%</text>'
+        );
+      }).join('');
+
+      const circles = pts.map((p) =>
+        '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#265C4E" stroke="#F3F7F5" stroke-width="2" />' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#162B25">' + p.pct + '%</text>' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="#425B53">' + p.label + '</text>'
+      ).join('');
+
+      return (
+        '<div class="chart-box">' +
+          '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:680px;height:auto;display:block;" role="img" aria-label="رسم بياني لتطور الدرجات">' +
+            gridLines +
+            '<path d="' + areaPath + '" fill="rgba(38, 92, 78, 0.12)" />' +
+            '<path d="' + linePath + '" fill="none" stroke="#265C4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            circles +
+          '</svg>' +
+        '</div>'
+      );
+    }
+
+    function getEncouragement(pct) {
+      if (pct >= 90) return 'عاش جداً! مستواك ممتاز ومتمكّن من المادة.';
+      if (pct >= 75) return 'شغل حلو أوي! راجع الغلطات البسيطة وهتجيب الدرجة النهائية.';
+      if (pct >= 55) return 'بداية كويسة جداً، راجع كراسة الأخطاء وجرّب تاني وهتلاحظ فرق كبير.';
+      return 'ولا يهمك! أهم حاجة إنك بدأت، راجع الإجابات الصح والتفسيرات وعييد المحاولة.';
+    }
+
+    function renderResults() {
+      const attempt = state.attempts.find((a) => a.id === viewingAttemptId) || state.attempts[0];
+      if (!attempt) {
+        return (
+          '<div class="empty-state">' +
+            '<h3>مفيش نتيجة معروضة حالياً</h3>' +
+            '<p>ابدأ امتحان جديد عشان تشوف نتيجتك وتحليل أدائك هنا.</p>' +
+            '<button type="button" class="btn btn-primary" data-nav="exam-setup">ابدأ امتحان جديد</button>' +
+          '</div>'
+        );
+      }
+
+      const sum = attempt.summary;
+      const aStats = getAttemptStats();
+      const wrongOrUnansweredIds = attempt.questionIds.filter((id) => {
+        const st = evaluateAnswer(QUESTION_MAP.get(id), attempt.answers[id]);
+        return st === 'incorrect' || st === 'unanswered';
+      });
+
+      const pendingBanner = sum.pendingSelfGrade > 0
+        ? '<div class="notice-bar">' +
+            '<span>فيه <strong>' + sum.pendingSelfGrade + '</strong> سؤال مقارنة/تعليل كتبت إجابتك فيها ومحتاجة تقييمك الذاتي تحت عشان الدرجة النهائية تتحدّث بدقة.</span>' +
+          '</div>'
+        : '';
+
+      const reviewItems = attempt.questionIds.map((qId, idx) => {
+        const q = QUESTION_MAP.get(qId);
+        const ans = attempt.answers[qId] || {};
+        const status = evaluateAnswer(q, ans);
+
+        if (resultsFilter === 'correct' && status !== 'correct') return '';
+        if (resultsFilter === 'incorrect' && status !== 'incorrect') return '';
+        if (resultsFilter === 'unanswered' && status !== 'unanswered' && status !== 'pending') return '';
+
+        const statusBadge =
+          status === 'correct' ? '<span class="badge badge-success">إجابة صح</span>'
+          : status === 'incorrect' ? '<span class="badge badge-danger">إجابة غلط</span>'
+          : status === 'pending' ? '<span class="badge badge-info">محتاجة تقييمك الذاتي</span>'
+          : '<span class="badge badge-warning">متروك بدون إجابة</span>';
+
+        let detailHtml = '';
+        if (q.type === 'mcq' || q.type === 'tf') {
+          const userOpt = q.options.find((o) => o.id === ans.selected);
+          const corrOpt = q.options.find((o) => o.id === q.correctOptionId);
+          detailHtml =
+            '<div class="review-ans-row">' +
+              '<div class="ans-pill-box">' +
+                '<strong>إجابتك:</strong>' +
+                (userOpt ? userOpt.html : '<span style="color:var(--warning);">ما اخترتش إجابة</span>') +
+              '</div>' +
+              '<div class="ans-pill-box" style="background:var(--success-bg);border-color:var(--success-border);">' +
+                '<strong style="color:var(--success);">الإجابة الصحيحة:</strong>' +
+                corrOpt.html +
+              '</div>' +
+            '</div>' +
+            (q.explanationHtml ? '<div class="feedback-body" style="margin-top:6px;"><strong>التفسير الرسمي:</strong> ' + q.explanationHtml + '</div>' : '');
+        } else {
+          detailHtml =
+            (ans.essayText && ans.essayText.trim()
+              ? '<div class="ans-pill-box" style="margin:10px 0;"><strong>إجابتك المكتوبة:</strong>' + escapeHtml(ans.essayText) + '</div>'
+              : '<div class="config-hint" style="margin:6px 0;">ما كتبتش نص إجابة لهذا السؤال.</div>') +
+            '<div style="margin-top:8px;"><strong style="font-size:13.5px;color:var(--primary);">الإجابة النموذجية من المصدر:</strong></div>' +
+            renderModelAnswerCards(q) +
+            '<div class="self-grade-bar">' +
+              '<span style="font-size:13.5px;font-weight:700;">تقييمك الذاتي لإجابتك:</span>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm ' + (ans.selfGrade === 'correct' ? 'btn-success' : 'btn-secondary') + '" data-attempt-grade="' + attempt.id + '|' + qId + '|correct">إجابتي صح</button>' +
+                '<button type="button" class="btn btn-sm ' + (ans.selfGrade === 'incorrect' ? 'btn-danger' : 'btn-danger-soft') + '" data-attempt-grade="' + attempt.id + '|' + qId + '|incorrect">غلط أو ناقصة</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="review-card ' + status + '">' +
+            '<div class="q-meta" style="margin-bottom:8px;">' +
+              '<div class="q-meta-tags">' +
+                '<span class="badge badge-primary">سؤال ' + (idx + 1) + '</span>' +
+                '<span class="badge badge-info">' + escapeHtml(q.chapter) + '</span>' +
+                '<span class="badge badge-muted">' + getTypeLabel(q.type) + '</span>' +
+              '</div>' +
+              statusBadge +
+            '</div>' +
+            '<p style="font-weight:700;margin:0 0 8px;font-size:16px;color:var(--text-strong);">' + q.promptHtml + '</p>' +
+            detailHtml +
+          '</div>'
+        );
+      }).filter(Boolean);
+
+      return (
+        pendingBanner +
+        '<section class="result-hero">' +
+          '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">' +
+            '<div class="score-ring" style="--pct:' + sum.scorePercent + ';">' +
+              '<div class="score-ring-inner">' +
+                '<span class="score-ring-pct">' + sum.scorePercent + '%</span>' +
+                '<span class="score-ring-sub">' + sum.correct + ' / ' + sum.total + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+                '<span class="badge badge-primary">' + (attempt.isRetry ? 'محاولة إعادة أخطاء' : 'نتيجة الامتحان') + '</span>' +
+                '<span class="badge badge-muted">' + formatDate(attempt.createdAt) + '</span>' +
+                (attempt.autoSubmitted ? '<span class="badge badge-warning">تسلّم تلقائياً بانتهاء الوقت</span>' : '') +
+              '</div>' +
+              '<h2 style="font-size:21px;margin-bottom:4px;">' + getEncouragement(sum.scorePercent) + '</h2>' +
+              '<div style="font-size:14px;color:var(--text-muted);">الوقت المستغرق: ' + formatDuration(attempt.durationSeconds) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf">تصدير النتيجة PDF</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-export-html">تحميل ملف النتيجة</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="stats-grid">' +
+          '<div class="stat-tile"><div class="stat-label">إجمالي الأسئلة</div><div class="stat-value">' + sum.total + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">إجابات صح</div><div class="stat-value success">' + sum.correct + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">إجابات غلط</div><div class="stat-value danger">' + sum.incorrect + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">متروك</div><div class="stat-value warning">' + sum.unanswered + '</div></div>' +
+        '</section>' +
+
+        '<section class="card" style="margin-bottom:16px;">' +
+          '<div class="section-head" style="margin-bottom:8px;">' +
+            '<h3 style="font-size:17px;">تحليل أدائك وتطور مستواك</h3>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<span class="badge badge-success">أعلى درجة: ' + (aStats.best ?? 0) + '%</span>' +
+              '<span class="badge badge-info">متوسط درجاتك: ' + (aStats.average ?? 0) + '%</span>' +
+              '<span class="badge badge-muted">إجمالي المحاولات: ' + aStats.count + '</span>' +
+            '</div>' +
+          '</div>' +
+          renderProgressionChart(state.attempts) +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-retry-same">جرّب الامتحان تاني</button>' +
+            (wrongOrUnansweredIds.length > 0 ? '<button type="button" class="btn btn-danger-soft btn-sm" id="btn-retry-wrong">أعد حل الغلط بس (' + wrongOrUnansweredIds.length + ')</button>' : '') +
+            '<button type="button" class="btn btn-secondary btn-sm" data-nav="home">رجوع للرئيسية</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section>' +
+          '<div class="section-head">' +
+            '<h2>المراجعة التفصيلية للأسئلة</h2>' +
+            '<div class="filter-bar" style="margin:0;">' +
+              '<button type="button" class="pill-btn' + (resultsFilter === 'all' ? ' selected' : '') + '" data-res-filter="all">الكل (' + sum.total + ')</button>' +
+              '<button type="button" class="pill-btn' + (resultsFilter === 'correct' ? ' selected' : '') + '" data-res-filter="correct">الصح (' + sum.correct + ')</button>' +
+              '<button type="button" class="pill-btn' + (resultsFilter === 'incorrect' ? ' selected' : '') + '" data-res-filter="incorrect">الغلط (' + sum.incorrect + ')</button>' +
+              '<button type="button" class="pill-btn' + (resultsFilter === 'unanswered' ? ' selected' : '') + '" data-res-filter="unanswered">متروك (' + (sum.unanswered + sum.pendingSelfGrade) + ')</button>' +
+            '</div>' +
+          '</div>' +
+          (reviewItems.length > 0
+            ? reviewItems.join('')
+            : '<div class="empty-state"><h3>مفيش أسئلة في الفلتر ده</h3><p>اختار فلتر تاني عشان تشوف باقي الأسئلة.</p></div>') +
+        '</section>'
+      );
+    }
+
+    function renderMistakes() {
+      const mStats = getMistakeStats();
+      let list = mStats.all.slice().sort((a, b) => (b.lastWrongAt || '').localeCompare(a.lastWrongAt || ''));
+
+      if (mistakesFilter === 'unresolved') list = list.filter((m) => m.status === 'unresolved');
+      else if (mistakesFilter === 'repeated') list = list.filter((m) => m.wrongCount >= 2);
+      else if (mistakesFilter === 'resolved') list = list.filter((m) => m.status === 'resolved');
+
+      const headerCard =
+        '<section class="card" style="margin-bottom:16px;">' +
+          '<div class="section-head">' +
+            '<div>' +
+              '<h2>كراسة الأخطاء</h2>' +
+              '<div class="config-hint">بنفصل بين الأخطاء اللي لسه محتاجة مراجعة وبين اللي أتقنتها، من غير ما نمسح سجلك التاريخي.</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              (mStats.unresolved.length > 0 ? '<button type="button" class="btn btn-primary btn-sm" id="btn-retry-unresolved">اختبر نفسك في المفتوح (' + mStats.unresolved.length + ')</button>' : '') +
+              (mStats.repeated.length > 0 ? '<button type="button" class="btn btn-danger-soft btn-sm" id="btn-retry-repeated">أعد المتكررة بس (' + mStats.repeated.length + ')</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="filter-bar" style="margin:0;">' +
+            '<button type="button" class="pill-btn' + (mistakesFilter === 'unresolved' ? ' selected' : '') + '" data-m-filter="unresolved">مفتوحة حالياً (' + mStats.unresolved.length + ')</button>' +
+            '<button type="button" class="pill-btn' + (mistakesFilter === 'repeated' ? ' selected' : '') + '" data-m-filter="repeated">أخطاء متكررة (' + mStats.repeated.length + ')</button>' +
+            '<button type="button" class="pill-btn' + (mistakesFilter === 'resolved' ? ' selected' : '') + '" data-m-filter="resolved">أتقنتها خلاص (' + mStats.resolved.length + ')</button>' +
+            '<button type="button" class="pill-btn' + (mistakesFilter === 'all' ? ' selected' : '') + '" data-m-filter="all">كل السجل (' + mStats.all.length + ')</button>' +
+          '</div>' +
+        '</section>';
+
+      if (list.length === 0) {
+        const msg = mStats.all.length === 0
+          ? 'لسه مفيش أي أخطاء مسجلة. لما تحل امتحانات أو تتدرب، أي سؤال تغلط فيه هيظهر هنا تلقائياً.'
+          : mistakesFilter === 'unresolved'
+            ? 'عاش! مفيش أي أخطاء مفتوحة عندك دلوقتي.'
+            : 'مفيش أسئلة في الفلتر ده حالياً.';
+        return (
+          headerCard +
+          '<div class="empty-state">' +
+            '<h3>كراسة الأخطاء نظيفة</h3>' +
+            '<p>' + msg + '</p>' +
+            '<button type="button" class="btn btn-primary" data-nav="exam-setup">ابدأ امتحان جديد</button>' +
+          '</div>'
+        );
+      }
+
+      const cardsHtml = list.map((m) => {
+        const q = QUESTION_MAP.get(m.questionId);
+        if (!q) return '';
+        const isOpen = expandedMistakes.has(m.questionId);
+        const corrOpt = q.options ? q.options.find((o) => o.id === q.correctOptionId) : null;
+
+        return (
+          '<div class="review-card ' + (m.status === 'resolved' ? 'correct' : 'incorrect') + '">' +
+            '<div class="q-meta" style="margin-bottom:8px;">' +
+              '<div class="q-meta-tags">' +
+                '<span class="badge badge-info">' + escapeHtml(q.chapter) + '</span>' +
+                '<span class="badge badge-muted">' + getTypeLabel(q.type) + '</span>' +
+                '<span class="badge ' + (m.wrongCount >= 2 ? 'badge-danger' : 'badge-warning') + '">غلطت فيه ' + m.wrongCount + ' مرة</span>' +
+                (m.status === 'resolved' ? '<span class="badge badge-success">أتقنته مؤخراً</span>' : '<span class="badge badge-danger">محتاج مراجعة</span>') +
+              '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-toggle-mistake="' + m.questionId + '">' + (isOpen ? 'إخفاء الإجابة' : 'شوف الإجابة والتفسير') + '</button>' +
+            '</div>' +
+            '<p style="font-weight:700;margin:0;font-size:16px;color:var(--text-strong);">' + q.promptHtml + '</p>' +
+            (isOpen
+              ? '<div class="feedback-box correct" style="margin-top:12px;">' +
+                  (corrOpt ? '<div class="feedback-title">الإجابة الصحيحة: ' + corrOpt.html + '</div>' : '<div class="feedback-title">الإجابة النموذجية:</div>') +
+                  (q.explanationHtml ? '<div class="feedback-body">' + q.explanationHtml + '</div>' : renderModelAnswerCards(q)) +
+                '</div>'
+              : '') +
+          '</div>'
+        );
+      }).join('');
+
+      return headerCard + cardsHtml;
+    }
+
+    function renderProgress() {
+      const aStats = getAttemptStats();
+      const mStats = getMistakeStats();
+
+      const topStats =
+        '<section class="stats-grid">' +
+          '<div class="stat-tile"><div class="stat-label">إجمالي المحاولات</div><div class="stat-value primary">' + aStats.count + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">أعلى درجة</div><div class="stat-value success">' + (aStats.best !== null ? aStats.best + '%' : '—') + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">متوسط الدرجات</div><div class="stat-value">' + (aStats.average !== null ? aStats.average + '%' : '—') + '</div></div>' +
+          '<div class="stat-tile"><div class="stat-label">أخطاء أتقنتها</div><div class="stat-value success">' + mStats.resolved.length + ' / ' + mStats.all.length + '</div></div>' +
+        '</section>';
+
+      const chartCard =
+        '<section class="card" style="margin-bottom:16px;">' +
+          '<div class="section-head">' +
+            '<h2>تطور مستواك عبر المحاولات</h2>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-backup-export">تصدير نسخة احتياطية</button>' +
+              '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">استيراد نسخة<input type="file" id="input-backup-import" accept=".json" class="hidden"></label>' +
+            '</div>' +
+          '</div>' +
+          renderProgressionChart(state.attempts) +
+        '</section>';
+
+      let listHtml = '';
+      if (state.attempts.length === 0) {
+        listHtml =
+          '<div class="empty-state">' +
+            '<h3>مفيش محاولات سابقة لسه</h3>' +
+            '<p>أول ما تخلّص امتحان هيتحفظ هنا بالتفصيل وتقدر تفتحه وتراجعه في أي وقت.</p>' +
+            '<button type="button" class="btn btn-primary" data-nav="exam-setup">ابدأ أول امتحان</button>' +
+          '</div>';
+      } else {
+        listHtml =
+          '<div class="section-head"><h2>المحاولات السابقة (' + state.attempts.length + ')</h2></div>' +
+          state.attempts.map((a) => {
+            const sum = a.summary;
+            return (
+              '<div class="list-item-card">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">' +
+                    '<strong style="font-size:18px;font-family:var(--font-head);color:var(--primary);">' + sum.scorePercent + '%</strong>' +
+                    '<span class="badge ' + (a.isRetry ? 'badge-warning' : 'badge-primary') + '">' + (a.isRetry ? 'إعادة أخطاء' : 'امتحان') + '</span>' +
+                    '<span class="badge badge-muted">' + sum.total + ' سؤال</span>' +
+                    '<span class="badge badge-success">صح: ' + sum.correct + '</span>' +
+                    '<span class="badge badge-danger">غلط: ' + sum.incorrect + '</span>' +
+                    (sum.unanswered ? '<span class="badge badge-warning">متروك: ' + sum.unanswered + '</span>' : '') +
+                  '</div>' +
+                  '<div style="font-size:13px;color:var(--text-muted);">' + formatDate(a.createdAt) + ' • المدة: ' + formatDuration(a.durationSeconds) + '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-open-attempt="' + a.id + '">فتح ومراجعة</button>' +
+                  '<button type="button" class="btn btn-danger-soft btn-sm" data-delete-attempt="' + a.id + '">حذف</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+      }
+
+      return renderStorageNotice() + topStats + chartCard + listHtml;
+    }
+
+    // =========================================================================
+    // 7. PRINT / PDF & STANDALONE HTML RESULT EXPORT
+    // =========================================================================
+    function buildPrintableReportHtml(attempt) {
+      const sum = attempt.summary;
+      const itemsHtml = attempt.questionIds.map((qId, idx) => {
+        const q = QUESTION_MAP.get(qId);
+        const ans = attempt.answers[qId] || {};
+        const status = evaluateAnswer(q, ans);
+        const label = status === 'correct' ? 'صح' : status === 'incorrect' ? 'غلط' : 'متروك';
+
+        let body = '';
+        if (q.type === 'mcq' || q.type === 'tf') {
+          const u = q.options.find((o) => o.id === ans.selected);
+          const c = q.options.find((o) => o.id === q.correctOptionId);
+          body =
+            '<div><strong>إجابتك:</strong> ' + (u ? u.html : 'بدون إجابة') + ' &nbsp;|&nbsp; <strong>الإجابة الصح:</strong> ' + c.html + '</div>' +
+            (q.explanationHtml ? '<div style="margin-top:4px;color:#334;"><strong>التفسير:</strong> ' + q.explanationHtml + '</div>' : '');
+        } else {
+          body =
+            (ans.essayText ? '<div><strong>إجابتك:</strong> ' + escapeHtml(ans.essayText) + '</div>' : '') +
+            '<div style="margin-top:4px;"><strong>الإجابة النموذجية:</strong> ' +
+              (q.modelAnswerCards || []).map((c) => '<div>• <strong>' + c.titleHtml + ':</strong> ' + c.bodyHtml + '</div>').join('') +
+            '</div>';
+        }
+
+        return (
+          '<div class="print-item ' + status + '">' +
+            '<div style="font-weight:700;margin-bottom:4px;">(' + (idx + 1) + ') [' + label + ' • ' + escapeHtml(q.chapter) + '] ' + q.promptHtml + '</div>' +
+            body +
+          '</div>'
+        );
+      }).join('');
+
+      return (
+        '<div class="print-header">' +
+          '<h1>تقرير نتيجة الاختبار — بنك أسئلة الاضطرابات السلوكية والانفعالية</h1>' +
+          '<div>التاريخ: ' + formatDate(attempt.createdAt) + ' • المدة: ' + formatDuration(attempt.durationSeconds) + '</div>' +
+        '</div>' +
+        '<div class="print-stats">' +
+          '<div class="print-stat"><div>النسبة</div><strong>' + sum.scorePercent + '%</strong></div>' +
+          '<div class="print-stat"><div>إجمالي الأسئلة</div><strong>' + sum.total + '</strong></div>' +
+          '<div class="print-stat"><div>صح</div><strong>' + sum.correct + '</strong></div>' +
+          '<div class="print-stat"><div>غلط</div><strong>' + sum.incorrect + '</strong></div>' +
+          '<div class="print-stat"><div>متروك</div><strong>' + sum.unanswered + '</strong></div>' +
+        '</div>' +
+        itemsHtml
+      );
+    }
+
+    function exportResultPdf(attempt) {
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = buildPrintableReportHtml(attempt);
+      window.print();
+    }
+
+    function exportResultStandaloneHtml(attempt) {
+      const content =
+        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
+        '<title>تقرير نتيجة الاختبار</title>' +
+        '<style>body{font-family:Tajawal,Segoe UI,Tahoma,sans-serif;background:#F4F7F5;color:#162B25;max-width:860px;margin:20px auto;padding:0 16px;line-height:1.7;}' +
+        '.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;}' +
+        '.print-header{background:#265C4E;color:#F2F7F4;padding:16px 20px;border-radius:12px;margin-bottom:14px;}' +
+        '.print-header h1{margin:0 0 6px;font-size:20px;}' +
+        '.print-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}' +
+        '.print-stat{background:#EBF1EE;border:1px solid #BACCC2;border-radius:8px;padding:10px;text-align:center;}' +
+        '.print-item{background:#FFF;border:1px solid #BACCC2;border-right:5px solid #265C4E;border-radius:8px;padding:12px 14px;margin-bottom:10px;}' +
+        '.print-item.correct{border-right-color:#24684B;}.print-item.incorrect{border-right-color:#A64242;}.print-item.unanswered{border-right-color:#8F6014;}</style></head>' +
+        '<body>' + buildPrintableReportHtml(attempt) + '</body></html>';
+
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'نتيجة-الاختبار-' + attempt.summary.scorePercent + '%.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف النتيجة بنجاح!');
+    }
+
+    // =========================================================================
+    // 8. MASTER RENDER & EVENT BINDING
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app-root');
+      if (currentView === 'home') root.innerHTML = renderHome();
+      else if (currentView === 'exam-setup') root.innerHTML = renderSetup('exam');
+      else if (currentView === 'practice-setup') root.innerHTML = renderSetup('practice');
+      else if (currentView === 'session') root.innerHTML = renderSession();
+      else if (currentView === 'results') root.innerHTML = renderResults();
+      else if (currentView === 'mistakes') root.innerHTML = renderMistakes();
+      else if (currentView === 'progress') root.innerHTML = renderProgress();
+
+      updateNavBadges();
+      bindViewEvents();
+      if (currentView === 'session') startTimerLoop();
+    }
+
+    function bindViewEvents() {
+      // Home buttons
+      const byId = (id) => document.getElementById(id);
+
+      if (byId('home-start-exam')) byId('home-start-exam').onclick = () => navigate('exam-setup');
+      if (byId('home-start-practice')) byId('home-start-practice').onclick = () => navigate('practice-setup');
+      if (byId('card-go-exam')) byId('card-go-exam').onclick = () => navigate('exam-setup');
+      if (byId('card-go-practice')) byId('card-go-practice').onclick = () => navigate('practice-setup');
+      if (byId('card-go-mistakes')) byId('card-go-mistakes').onclick = () => navigate('mistakes');
+      if (byId('card-go-progress')) byId('card-go-progress').onclick = () => navigate('progress');
+
+      if (byId('btn-resume-session')) byId('btn-resume-session').onclick = () => navigate('session', { force: true });
+      if (byId('btn-discard-session')) {
+        byId('btn-discard-session').onclick = () => {
+          openConfirmModal({
+            title: 'إلغاء الجلسة المفتوحة؟',
+            bodyHtml: 'لو ألغيت الجلسة دي، إجاباتها مش هتتحفظ.',
+            cancelText: 'رجوع',
+            confirmText: 'أيوه، إلغاء',
+            confirmClass: 'btn-danger',
+            onConfirm: () => {
+              state.activeSession = null;
+              saveState();
+              render();
+            }
+          });
+        };
+      }
+
+      // Setup events
+      if (currentView === 'exam-setup' || currentView === 'practice-setup') {
+        const mode = currentView === 'exam-setup' ? 'exam' : 'practice';
+        const cfg = mode === 'exam' ? state.preferences.examConfig : state.preferences.practiceConfig;
+
+        if (byId('cfg-scope')) {
+          byId('cfg-scope').onchange = (e) => {
+            cfg.scope = e.target.value;
+            saveState();
+            render();
+          };
+        }
+        if (byId('cfg-type')) {
+          byId('cfg-type').onchange = (e) => {
+            cfg.typeFilter = e.target.value;
+            saveState();
+            render();
+          };
+        }
+        document.querySelectorAll('[data-cfg-count]').forEach((btn) => {
+          btn.onclick = () => {
+            cfg.countMode = btn.getAttribute('data-cfg-count');
+            saveState();
+            render();
+          };
+        });
+        if (byId('cfg-custom-count')) {
+          byId('cfg-custom-count').oninput = (e) => {
+            cfg.customCount = parseInt(e.target.value, 10) || 1;
+            saveState();
+          };
+        }
+        document.querySelectorAll('[data-cfg-qorder]').forEach((btn) => {
+          btn.onclick = () => {
+            cfg.questionOrder = btn.getAttribute('data-cfg-qorder');
+            saveState();
+            render();
+          };
+        });
+        document.querySelectorAll('[data-cfg-oorder]').forEach((btn) => {
+          btn.onclick = () => {
+            cfg.optionOrder = btn.getAttribute('data-cfg-oorder');
+            saveState();
+            render();
+          };
+        });
+        if (byId('cfg-timer-toggle')) {
+          byId('cfg-timer-toggle').onchange = (e) => {
+            cfg.timerEnabled = e.target.checked;
+            saveState();
+            render();
+          };
+        }
+        if (byId('cfg-timer-minutes')) {
+          byId('cfg-timer-minutes').oninput = (e) => {
+            cfg.timerMinutes = parseInt(e.target.value, 10) || 10;
+            saveState();
+          };
+        }
+        if (byId('btn-launch-session')) {
+          byId('btn-launch-session').onclick = () => {
+            if (byId('cfg-custom-count')) cfg.customCount = parseInt(byId('cfg-custom-count').value, 10) || 10;
+            if (byId('cfg-timer-minutes')) cfg.timerMinutes = parseInt(byId('cfg-timer-minutes').value, 10) || 20;
+            saveState();
+            startSession(mode, cfg, null, false);
+          };
+        }
+      }
+
+      // Session events
+      if (currentView === 'session' && state.activeSession) {
+        const s = state.activeSession;
+        const qId = s.questionIds[s.currentIndex];
+        const q = QUESTION_MAP.get(qId);
+
+        document.querySelectorAll('[data-select-opt]').forEach((btn) => {
+          btn.onclick = () => {
+            const optId = btn.getAttribute('data-select-opt');
+            s.answers[qId] = Object.assign({}, s.answers[qId], { selected: optId });
+            saveState();
+            render();
+          };
+        });
+
+        if (byId('essay-input')) {
+          byId('essay-input').oninput = (e) => {
+            s.answers[qId] = Object.assign({}, s.answers[qId], { essayText: e.target.value });
+            saveState();
+          };
+        }
+
+        if (byId('btn-toggle-flag')) {
+          byId('btn-toggle-flag').onclick = () => {
+            s.flagged[qId] = !s.flagged[qId];
+            saveState();
+            render();
+          };
+        }
+
+        if (byId('btn-prev-q')) {
+          byId('btn-prev-q').onclick = () => {
+            if (s.currentIndex > 0) {
+              s.currentIndex--;
+              saveState();
+              render();
+            }
+          };
+        }
+
+        if (byId('btn-next-q')) {
+          byId('btn-next-q').onclick = () => {
+            if (s.currentIndex < s.questionIds.length - 1) {
+              s.currentIndex++;
+              saveState();
+              render();
+            }
+          };
+        }
+
+        document.querySelectorAll('[data-jump-idx]').forEach((btn) => {
+          btn.onclick = () => {
+            s.currentIndex = parseInt(btn.getAttribute('data-jump-idx'), 10);
+            saveState();
+            render();
+          };
+        });
+
+        if (byId('btn-toggle-mob-nav')) {
+          byId('btn-toggle-mob-nav').onclick = () => {
+            mobileNavOpen = !mobileNavOpen;
+            render();
+          };
+        }
+
+        if (byId('btn-check-answer')) {
+          byId('btn-check-answer').onclick = () => {
+            s.checked[qId] = true;
+            if (q.type === 'mcq' || q.type === 'tf') {
+              const st = evaluateAnswer(q, s.answers[qId]);
+              if (st === 'incorrect') recordMistake(qId);
+              else if (st === 'correct') recordCorrectForMistake(qId);
+            }
+            saveState();
+            render();
+          };
+        }
+
+        document.querySelectorAll('[data-self-grade]').forEach((btn) => {
+          btn.onclick = () => {
+            const grade = btn.getAttribute('data-self-grade');
+            s.answers[qId] = Object.assign({}, s.answers[qId], { selfGrade: grade });
+            if (grade === 'incorrect') recordMistake(qId);
+            else recordCorrectForMistake(qId);
+            saveState();
+            showToast(grade === 'correct' ? 'تمام! اتسجّلت صح.' : 'تم تسجيل السؤال في كراسة الأخطاء.');
+            render();
+          };
+        });
+
+        if (byId('btn-submit-exam-top')) byId('btn-submit-exam-top').onclick = confirmSubmitExam;
+        if (byId('btn-submit-exam-bottom')) byId('btn-submit-exam-bottom').onclick = confirmSubmitExam;
+
+        const endPractice = () => {
+          state.activeSession = null;
+          saveState();
+          showToast('تم إنهاء جلسة التدريب.');
+          navigate('home', { force: true });
+        };
+        if (byId('btn-end-practice')) byId('btn-end-practice').onclick = endPractice;
+        if (byId('btn-end-practice-bottom')) byId('btn-end-practice-bottom').onclick = endPractice;
+      }
+
+      // Results events
+      if (currentView === 'results') {
+        const attempt = state.attempts.find((a) => a.id === viewingAttemptId) || state.attempts[0];
+        document.querySelectorAll('[data-res-filter]').forEach((btn) => {
+          btn.onclick = () => {
+            resultsFilter = btn.getAttribute('data-res-filter');
+            render();
+          };
+        });
+
+        document.querySelectorAll('[data-attempt-grade]').forEach((btn) => {
+          btn.onclick = () => {
+            const [attId, qId, grade] = btn.getAttribute('data-attempt-grade').split('|');
+            const att = state.attempts.find((a) => a.id === attId);
+            if (!att) return;
+            att.answers[qId] = Object.assign({}, att.answers[qId], { selfGrade: grade });
+            att.summary = computeSummary(att.questionIds, att.answers);
+            if (grade === 'incorrect') recordMistake(qId);
+            else recordCorrectForMistake(qId);
+            saveState();
+            showToast('تم تحديث التقييم والدرجة النهائية.');
+            render();
+          };
+        });
+
+        if (attempt && byId('btn-export-pdf')) byId('btn-export-pdf').onclick = () => exportResultPdf(attempt);
+        if (attempt && byId('btn-export-html')) byId('btn-export-html').onclick = () => exportResultStandaloneHtml(attempt);
+        if (attempt && byId('btn-retry-same')) {
+          byId('btn-retry-same').onclick = () => startSession('exam', attempt.config, null, false);
+        }
+        if (attempt && byId('btn-retry-wrong')) {
+          byId('btn-retry-wrong').onclick = () => {
+            const wrongIds = attempt.questionIds.filter((id) => {
+              const st = evaluateAnswer(QUESTION_MAP.get(id), attempt.answers[id]);
+              return st === 'incorrect' || st === 'unanswered';
+            });
+            startSession('exam', Object.assign({}, state.preferences.examConfig, { questionOrder: 'random' }), wrongIds, true);
+          };
+        }
+      }
+
+      // Mistakes events
+      if (currentView === 'mistakes') {
+        document.querySelectorAll('[data-m-filter]').forEach((btn) => {
+          btn.onclick = () => {
+            mistakesFilter = btn.getAttribute('data-m-filter');
+            render();
+          };
+        });
+        document.querySelectorAll('[data-toggle-mistake]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-toggle-mistake');
+            if (expandedMistakes.has(id)) expandedMistakes.delete(id);
+            else expandedMistakes.add(id);
+            render();
+          };
+        });
+        if (byId('btn-retry-unresolved')) {
+          byId('btn-retry-unresolved').onclick = () => {
+            const ids = getMistakeStats().unresolved.map((m) => m.questionId);
+            startSession('exam', Object.assign({}, state.preferences.examConfig, { questionOrder: 'random', timerEnabled: false }), ids, true);
+          };
+        }
+        if (byId('btn-retry-repeated')) {
+          byId('btn-retry-repeated').onclick = () => {
+            const ids = getMistakeStats().repeated.map((m) => m.questionId);
+            startSession('exam', Object.assign({}, state.preferences.examConfig, { questionOrder: 'random', timerEnabled: false }), ids, true);
+          };
+        }
+      }
+
+      // Progress events
+      if (currentView === 'progress') {
+        document.querySelectorAll('[data-open-attempt]').forEach((btn) => {
+          btn.onclick = () => {
+            resultsFilter = 'all';
+            navigate('results', { attemptId: btn.getAttribute('data-open-attempt') });
+          };
+        });
+        document.querySelectorAll('[data-delete-attempt]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-delete-attempt');
+            openConfirmModal({
+              title: 'حذف المحاولة دي؟',
+              bodyHtml: 'هتتمسح المحاولة من السجل فقط، لكن كراسة الأخطاء هتفضل زي ما هي.',
+              cancelText: 'إلغاء',
+              confirmText: 'أيوه، احذفها',
+              confirmClass: 'btn-danger',
+              onConfirm: () => {
+                state.attempts = state.attempts.filter((a) => a.id !== id);
+                saveState();
+                showToast('تم حذف المحاولة.');
+                render();
+              }
+            });
+          };
+        });
+        if (byId('btn-backup-export')) {
+          byId('btn-backup-export').onclick = () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'نسخة-احتياطية-اختبر-نفسك.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل النسخة الاحتياطية بنجاح!');
+          };
+        }
+        if (byId('input-backup-import')) {
+          byId('input-backup-import').onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const imported = JSON.parse(String(reader.result));
+                if (!imported || !Array.isArray(imported.attempts) || typeof imported.mistakes !== 'object') {
+                  throw new Error('invalid');
+                }
+                state = Object.assign(createDefaultState(), imported, { schemaVersion: SCHEMA_VERSION });
+                saveState();
+                showToast('تم استعادة بياناتك بنجاح!');
+                render();
+              } catch (err) {
+                showToast('الملف ده مش نسخة احتياطية صالحة.');
+              }
+            };
+            reader.readAsText(file);
+          };
+        }
+      }
+    }
+
+    // Global nav listeners
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate(btn.getAttribute('data-nav'));
+      });
+    });
+
+    // Keyboard shortcuts in session (ArrowLeft = Next in RTL, ArrowRight = Prev in RTL)
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'session' || !state.activeSession) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+      const s = state.activeSession;
+      if (e.key === 'ArrowLeft' && s.currentIndex < s.questionIds.length - 1) {
+        s.currentIndex++;
+        saveState();
+        render();
+      } else if (e.key === 'ArrowRight' && s.currentIndex > 0) {
+        s.currentIndex--;
+        saveState();
+        render();
+      }
+    });
+
+    // Initial render
+    render();
+  })();
+  </script>
+</body>
+</html>
